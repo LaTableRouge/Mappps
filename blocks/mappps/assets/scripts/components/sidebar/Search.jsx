@@ -15,10 +15,13 @@ export default function Search({ limitedSearch, setMobileIsMapDisplayed, setSear
 				setShowResults(false)
 			}
 		},
-		[showResults]
+		[]
 	)
 	useEffect(() => {
-		document.addEventListener('mousedown', closeOpenMenus)
+		// Use the element's own document: in the iframed editor, the block lives in the canvas iframe
+		const ownerDocument = mobileMenuRef.current?.ownerDocument ?? document
+		ownerDocument.addEventListener('mousedown', closeOpenMenus)
+		return () => ownerDocument.removeEventListener('mousedown', closeOpenMenus)
 	}, [closeOpenMenus])
 
 	const provider = new OpenStreetMapProvider()

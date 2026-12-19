@@ -16,7 +16,7 @@ function register_image_field(): void {
             post_type_supports($post_type, 'editor')
             && post_type_supports($post_type, 'custom-fields')
         ) {
-            register_meta(
+            register_post_meta(
                 $post_type,
                 'mappps_marker',
                 [
@@ -24,7 +24,9 @@ function register_image_field(): void {
                     'single' => true,
                     'type' => 'string',
                     'sanitize_callback' => 'wp_strip_all_tags',
-                    'description' => __('Mappps custom image field for posts/pages', 'mappps')
+                    'description' => __('Mappps custom image field for posts/pages', 'mappps'),
+                    // WP 7.2: revisions/autosaves only include meta registered for revisions
+                    'revisions_enabled' => post_type_supports($post_type, 'revisions'),
                 ]
             );
         }

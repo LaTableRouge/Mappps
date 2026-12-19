@@ -51,15 +51,19 @@ function register_react_blocks(): void {
                             'mappps',
                             MPPPS_PATH . 'lang'
                         );
-                        wp_localize_script(
-                            $handle,
-                            'fw_data',
-                            [
-                                'url' => get_site_url(),
-                                'rest_url' => get_rest_url(null, ''),
-                            ]
-                        );
                     }
+                }
+
+                // `fw_data` is only read by the frontend view scripts
+                if (!empty($scriptHandle)) {
+                    wp_localize_script(
+                        $scriptHandle,
+                        'fw_data',
+                        [
+                            'url' => get_site_url(),
+                            'rest_url' => get_rest_url(null, ''),
+                        ]
+                    );
                 }
             }
         }

@@ -2,6 +2,7 @@ import { InspectorControls } from '@wordpress/block-editor'
 import { PanelBody } from '@wordpress/components'
 import { __ } from '@wordpress/i18n'
 
+import { getTileLayersData, resolveTileLayer } from '../../../../../src/helpers/scripts/functions'
 import ColorMap from './controls/ColorMap'
 import InputBoundsPadding from './controls/NumberBoundsPadding'
 import InputMaxMarkerZoom from './controls/NumberMaxMarkerZoom'
@@ -32,8 +33,9 @@ export default function Controls({ attributes, postTypes, setAttributes, setQuer
 	const selectedTaxonomies = attributes.selectedTaxonomies
 	const taxonomies = attributes.taxonomies
 	const selectedCategories = attributes.selectedCategories
-	const mapTiles = attributes.mapTiles
 	const selectedMapTiles = attributes.selectedMapTiles
+	const { layers: tileLayers, removedUrls } = getTileLayersData()
+	const tilesMaxZoom = resolveTileLayer(selectedMapTiles, tileLayers, removedUrls)?.maxZoom ?? 18
 	const isClustered = attributes.isClustered
 	const isGeolocated = attributes.isGeolocated
 	const selectedMarkerColor = attributes.selectedMarkerColor
@@ -101,12 +103,12 @@ export default function Controls({ attributes, postTypes, setAttributes, setQuer
 					</PanelBody>
 
 					<PanelBody initialOpen={false} title={__('Map settings', 'mappps')}>
-						<SelectTiles defaultValue={selectedMapTiles} options={mapTiles} setAttributes={setAttributes} />
+						<SelectTiles defaultValue={selectedMapTiles} setAttributes={setAttributes} />
 						<ToggleMarkerCluster defaultValue={isClustered} setAttributes={setAttributes} />
 						<ToggleMarkerZoom defaultValue={canZoomToMarker} setAttributes={setAttributes} />
 						<ToggleMarkerShadow defaultValue={haveShadow} setAttributes={setAttributes} />
 						<ToggleGeolocation defaultValue={isGeolocated} setAttributes={setAttributes} />
-						<InputMaxZoom defaultValue={selectedMaxZoom} max={mapTiles.find(({ value }) => value === selectedMapTiles).maxZoom} setAttributes={setAttributes} />
+						<InputMaxZoom defaultValue={selectedMaxZoom} max={tilesMaxZoom} setAttributes={setAttributes} />
 						<InputMaxMarkerZoom defaultValue={selectedMaxMarkerZoom} max={selectedMaxZoom} setAttributes={setAttributes} />
 						<InputBoundsPadding defaultValue={selectedBoundsPadding} max={selectedMaxZoom} setAttributes={setAttributes} />
 						<UnitMarkerSize defaultValue={selectedMarkerSize} setAttributes={setAttributes} />

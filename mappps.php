@@ -13,8 +13,8 @@ if (!defined('ABSPATH')) {
  * Tags: leaflet, block, openstreetmap, map, maps, map block, store locator
  * Author: latablerouge
  * Author URI: https://mlnop.fr/
- * Requires at least: 6.2
- * Tested up to: 7.1
+ * Requires at least: 6.6
+ * Tested up to: 7.2
  * Requires PHP: 8.0
  * Version: 1.7.8
  * Stable tag: 1.7.8
@@ -40,9 +40,6 @@ with this program. If not, visit: https://www.gnu.org/licenses/
 Copyright 2025 Monzilla Media. All rights reserved.
 */
 
-if (!function_exists('get_plugin_data')) {
-    require_once ABSPATH . 'wp-admin/includes/plugin.php';
-}
 define('MPPPS_PATH', plugin_dir_path(__FILE__));
 define('MPPPS_URL', plugin_dir_url(__FILE__));
 define('MPPPS_BLOCKS_PATH', MPPPS_PATH . 'build/blocks');
@@ -66,6 +63,7 @@ require_once MPPPS_PATH . 'includes/links.php';
 * Register a new block category
 * Enqueue react blocks
 */
+require_once MPPPS_PATH . 'includes/tile-layers.php';
 require_once MPPPS_PATH . 'includes/custom-fields/coordinates.php';
 require_once MPPPS_PATH . 'includes/custom-fields/image.php';
 require_once MPPPS_PATH . 'includes/blocks/categories-register.php';

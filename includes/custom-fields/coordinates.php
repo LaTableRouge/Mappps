@@ -19,14 +19,16 @@ function register_coordinates_field(): void {
             && post_type_supports( $post_type, 'custom-fields' )
         ) {
             foreach ($meta_fields as $meta_field) {
-                register_meta(
+                register_post_meta(
                     $post_type,
                     $meta_field,
                     [
                         'show_in_rest' => true,
                         'single' => true,
                         'type' => 'number',
-                        'sanitize_callback' => 'wp_strip_all_tags'
+                        'sanitize_callback' => 'wp_strip_all_tags',
+                        // WP 7.2: revisions/autosaves only include meta registered for revisions
+                        'revisions_enabled' => post_type_supports($post_type, 'revisions'),
                     ]
                 );
             }

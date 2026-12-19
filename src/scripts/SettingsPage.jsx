@@ -1,48 +1,12 @@
 import { __ } from '@wordpress/i18n'
 
+import SettingsLayout from './components/settings-layout'
+
 export default function SettingsPage() {
 	const args = window.mappps_admin_args || {}
-	const pluginVersion = args.plugin_version || ''
 
 	return (
-		<>
-			<header className="settings-page__header">
-				<div className="header__title">
-					<h1>{__('Mappps', 'mappps')}</h1>
-					{pluginVersion && (
-						<p className="title__plugin-version">
-							{__('Version', 'mappps')} {pluginVersion} -{' '}
-							<a
-								aria-label={__('View Mappps changelog on WordPress.org (opens in a new tab)', 'mappps')}
-								href="https://wordpress.org/plugins/mappps/#developers"
-								rel="noopener noreferrer"
-								target="_blank"
-							>
-								{__("What's new ?", 'mappps')}
-							</a>
-						</p>
-					)}
-				</div>
-				<div className="header__navigation">
-					<a
-						aria-label={__('Read the Mappps documentation (opens in a new tab)', 'mappps')}
-						href="https://github.com/LaTableRouge/Mappps"
-						rel="noopener noreferrer"
-						target="_blank"
-					>
-						{__('Documentation', 'mappps')}
-					</a>
-					<a
-						aria-label={__('Leave a review for Mappps on WordPress.org (opens in a new tab)', 'mappps')}
-						href="https://wordpress.org/plugins/mappps/#reviews"
-						rel="noopener noreferrer"
-						target="_blank"
-					>
-						{__('Leave a review', 'mappps')}
-					</a>
-				</div>
-			</header>
-
+		<SettingsLayout>
 			<main className="settings-page__main" id="mappps-settings">
 				<h2>{__('Getting Started with the Mappps Plugin', 'mappps')}</h2>
 				<p>
@@ -64,6 +28,9 @@ export default function SettingsPage() {
 							</li>
 							<li>
 								<a href="#individual-marker-pictures">{__('Individual Marker Pictures', 'mappps')}</a>
+							</li>
+							<li>
+								<a href="#map-layers">{__('Map layers', 'mappps')}</a>
 							</li>
 							<li>
 								<a href="#troubleshooting">{__('Troubleshooting', 'mappps')}</a>
@@ -151,6 +118,15 @@ export default function SettingsPage() {
 					</li>
 				</ol>
 
+				<h3 id="map-layers">{__('Map layers', 'mappps')}</h3>
+				<p>
+					{__(
+						'The tile layers available in the "Map tiles" setting of the blocks are managed on a dedicated page: edit a layer to add your API key, delete the ones you do not need, or add layers from any provider.',
+						'mappps'
+					)}{' '}
+					{args.map_layers_url && <a href={args.map_layers_url}>{__('Manage map layers', 'mappps')}</a>}
+				</p>
+
 				<h3 id="troubleshooting">{__('Troubleshooting', 'mappps')}</h3>
 				<p>{__('If the map does not display correctly, consider the following:', 'mappps')}</p>
 				<ul>
@@ -210,24 +186,6 @@ export default function SettingsPage() {
 					<a href="https://github.com/LaTableRouge/Mappps/issues">{__('Submit an issue', 'mappps')}</a>
 				</p>
 			</main>
-
-			<footer className="settings-page__footer">
-				<div className="footer__title">
-					<p>
-						{__('Made with', 'mappps')}
-						<span aria-hidden="true"> 🍕 </span>
-						{__(' by LaTableRouge', 'mappps')}
-					</p>
-				</div>
-				<div className="footer__navigation">
-					<a aria-label={__('Visit the developer website', 'mappps')} href="https://mlnop.fr/" rel="noopener noreferrer" target="_blank">
-						{__('My website', 'mappps')}
-					</a>
-					<a aria-label={__('Review the code on Github', 'mappps')} href="https://github.com/LaTableRouge/Mappps" rel="noopener noreferrer" target="_blank">
-						{__('Code repository', 'mappps')}
-					</a>
-				</div>
-			</footer>
-		</>
+		</SettingsLayout>
 	)
 }

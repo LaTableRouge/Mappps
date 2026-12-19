@@ -34,7 +34,6 @@ export default function Map({
 	inEditor,
 	isGeolocated,
 	isMobileView,
-	mapTiles,
 	markerOffset = 0,
 	markerShadow,
 	markerSize,
@@ -111,7 +110,7 @@ export default function Map({
 				selectedPost={selectedPost}
 			/>
 
-			<Tiles inEditor={inEditor} mapTiles={mapTiles} selectedTiles={selectedTiles} />
+			<Tiles inEditor={inEditor} selectedTiles={selectedTiles} />
 
 			<MapControls
 				geolocationCoordinates={geolocationCoordinates}

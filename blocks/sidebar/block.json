@@ -6,7 +6,7 @@
 	"category": "mappps",
 	"description": "Contains the block elements used to render the sidebar, like the posts, search bar, title, and filters.",
 	"textdomain": "mappps",
-	"ancestor": ["mppps/mappps-block"],
+	"ancestor": ["mppps/mappps-blocks"],
 	"supports": {
 		"reusable": false,
 		"html": false,

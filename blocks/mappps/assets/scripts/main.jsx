@@ -69,7 +69,7 @@ export default function Main({ attributes, inEditor = false, isSelected, queried
 			return
 		}
 		const resizeObserver = new ResizeObserver(() => {
-			const isMobile = !!window.getComputedStyle(node).getPropertyValue('--is-mobile').length
+			const isMobile = !!node.ownerDocument.defaultView.getComputedStyle(node).getPropertyValue('--is-mobile').length
 			setIsMobileView(isMobile)
 			setWrapperHeight(node.clientHeight)
 		})
@@ -82,7 +82,7 @@ export default function Main({ attributes, inEditor = false, isSelected, queried
 			return
 		}
 		const resizeObserver = new ResizeObserver(() => {
-			const dir = window.getComputedStyle(node, null).getPropertyValue('direction')
+			const dir = node.ownerDocument.defaultView.getComputedStyle(node, null).getPropertyValue('direction')
 
 			if (isMobileView) {
 				setPopupOffset(node.clientHeight * -1)
@@ -139,7 +139,6 @@ export default function Main({ attributes, inEditor = false, isSelected, queried
 							isGeolocated={attributes.isGeolocated}
 							isMobileView={isMobileView}
 							limitedSearch={attributes.limitedSearch}
-							mapTiles={attributes.mapTiles}
 							markerOffset={popupOffset}
 							markerRefs={markerRefs}
 							markerShadow={attributes.haveShadow}

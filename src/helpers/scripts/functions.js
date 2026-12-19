@@ -62,3 +62,53 @@ export const sortObject = (object) =>
 			obj[key] = object[key]
 			return obj
 		}, {})
+
+/**
+ * Tile layers registry injected by PHP (includes/tile-layers.php).
+ */
+export const getTileLayersData = () => {
+	const data = window.mapppsTileLayers || {}
+
+	return {
+		layers: Array.isArray(data.layers) ? data.layers : [],
+		removedUrls: Array.isArray(data.removedUrls) ? data.removedUrls : [],
+		settingsUrl: data.settingsUrl || ''
+	}
+}
+
+const stripQueryString = (url = '') => url.split('?')[0]
+
+/**
+ * Resolve the selected tile layer from the `selectedMapTiles` attribute,
+ * which holds a layer id (current) or a tile URL (saved by previous versions).
+ * Removed or deleted layers (`removedUrls`) fall back to the first available layer.
+ */
+export const resolveTileLayer = (selectedMapTiles = '', layers = [], removedUrls = []) => {
+	const layerById = layers.find(({ id }) => id === selectedMapTiles)
+	if (layerById) {
+		return layerById
+	}
+
+	if (removedUrls.includes(selectedMapTiles)) {
+		return layers[0] || null
+	}
+
+	// Legacy values are tile URLs: compare without the query string, so an edited layer (e.g. `?api_key=…` added) still matches
+	const layerByUrl = layers.find(({ url }) => stripQueryString(url) === stripQueryString(selectedMapTiles))
+	if (layerByUrl) {
+		return layerByUrl
+	}
+
+	// Unknown legacy URL: keep rendering it as before
+	if (selectedMapTiles.includes('{z}')) {
+		return {
+			id: selectedMapTiles,
+			label: selectedMapTiles,
+			url: selectedMapTiles,
+			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+			maxZoom: 18
+		}
+	}
+
+	return layers[0] || null
+}

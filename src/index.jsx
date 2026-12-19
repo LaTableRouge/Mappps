@@ -4,6 +4,7 @@ import domReady from '@wordpress/dom-ready'
 import { createRoot } from '@wordpress/element'
 
 import MediaSelector from './scripts/components/media-selector'
+import MapLayersPage from './scripts/MapLayersPage'
 import SettingsPage from './scripts/SettingsPage'
 
 domReady(() => {
@@ -21,12 +22,12 @@ domReady(() => {
 		})
 	}
 
-	// Render the settings page
+	// Render the plugin admin page (overview or map layers)
 	if (args.is_admin_page) {
 		const rootElement = document.getElementById('mppps_page-root')
 		if (rootElement) {
 			const root = createRoot(rootElement)
-			root.render(<SettingsPage />)
+			root.render(args.admin_page === 'map-layers' ? <MapLayersPage /> : <SettingsPage />)
 		}
 	}
 })

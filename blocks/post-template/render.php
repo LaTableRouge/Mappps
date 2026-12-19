@@ -27,7 +27,7 @@ $query = new WP_Query([
     'post_type' => $postType,
     'post__in' => $postIDs,
     'posts_per_page' => -1,
-    'ignore_sticky_posts' => $stickyParams ? 1 : 0,
+    'ignore_sticky_posts' => $ignoreSticky,
     'order' => $order,
     'orderby' => $orderBy
 ]);
