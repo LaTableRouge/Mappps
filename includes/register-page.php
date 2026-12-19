@@ -66,8 +66,10 @@ add_action('admin_menu', __NAMESPACE__ . '\register_admin_page');
  * @return void
  */
 function admin_page_callback(): void {
+    // `.wp-header-end` is where WordPress moves admin notices (wp-admin/js/common.js):
+    // without it, they get injected after the first `.wrap h1`, inside the React header.
     printf(
-        '<article class="wrap mppps-admin-page-wrap" id="mppps_page-root">%s</article>',
+        '<div class="wrap mppps-admin-page-wrap"><hr class="wp-header-end"><article id="mppps_page-root">%s</article></div>',
         esc_html__('Loading…', 'mappps')
     );
 }

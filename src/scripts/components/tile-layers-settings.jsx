@@ -272,12 +272,7 @@ export default function TileLayersSettings({ defaultLayers = [] }) {
 			{!canDeleteLayer && <p>{deleteDisabledReason}</p>}
 
 			<fieldset className="tile-layers-settings__form">
-				<legend>
-					{isEditing
-						? /* translators: %s: layer label */
-							sprintf(__('Edit "%s"', 'mappps'), draft.label)
-						: __('Add a layer', 'mappps')}
-				</legend>
+				<legend>{isEditing ? /* translators: %s: layer label */ sprintf(__('Edit "%s"', 'mappps'), draft.label) : __('Add a layer', 'mappps')}</legend>
 				<TextControl __next40pxDefaultSize __nextHasNoMarginBottom label={__('Label', 'mappps')} value={draft.label} onChange={(label) => updateDraft({ label })} />
 				<TextControl
 					__next40pxDefaultSize
@@ -295,14 +290,7 @@ export default function TileLayersSettings({ defaultLayers = [] }) {
 					value={draft.attribution}
 					onChange={(attribution) => updateDraft({ attribution })}
 				/>
-				<NumberControl
-					__next40pxDefaultSize
-					label={__('Max zoom', 'mappps')}
-					max={MAX_ZOOM_LIMIT}
-					min={0}
-					value={draft.maxZoom}
-					onChange={(maxZoom) => updateDraft({ maxZoom })}
-				/>
+				<NumberControl __next40pxDefaultSize label={__('Max zoom', 'mappps')} max={MAX_ZOOM_LIMIT} min={0} value={draft.maxZoom} onChange={(maxZoom) => updateDraft({ maxZoom })} />
 
 				{!getUrlErrors(draft.url.trim()).length && (
 					<div className="tile-layers-settings__preview">

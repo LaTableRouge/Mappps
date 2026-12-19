@@ -1,3 +1,4 @@
+import { createInterpolateElement } from '@wordpress/element'
 import { __ } from '@wordpress/i18n'
 
 export default function SettingsLayout({ children }) {
@@ -50,9 +51,11 @@ export default function SettingsLayout({ children }) {
 			<footer className="settings-page__footer">
 				<div className="footer__title">
 					<p>
-						{__('Made with', 'mappps')}
-						<span aria-hidden="true"> 🍕 </span>
-						{__(' by LaTableRouge', 'mappps')}
+						{createInterpolateElement(
+							/* translators: <pizza /> is replaced by a pizza emoji. */
+							__('Made with <pizza /> by LaTableRouge', 'mappps'),
+							{ pizza: <span aria-hidden="true">🍕</span> }
+						)}
 					</p>
 				</div>
 				<div className="footer__navigation">

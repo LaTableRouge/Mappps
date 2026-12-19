@@ -1,7 +1,3 @@
 export default function GetFilterCount(tempFilters = {}) {
-	return Object.entries(tempFilters)
-		.map(([_key, taxonomy]) => {
-			return taxonomy.categories.filter((e) => e.checked)
-		})
-		.flat().length
+	return Object.values(tempFilters).reduce((count, { categories }) => count + categories.filter(({ checked }) => checked).length, 0)
 }

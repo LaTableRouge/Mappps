@@ -60,14 +60,14 @@ function get_default_layers(): array {
         ],
         [
             'id' => 'esri-world-imagery',
-            'label' => 'World Imagery',
+            'label' => __('World Imagery', 'mappps'),
             'url' => 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
             'attribution' => 'Tiles &copy; Esri',
             'maxZoom' => 18,
         ],
         [
             'id' => 'opentopomap',
-            'label' => 'Open Topo Map',
+            'label' => __('Open Topo Map', 'mappps'),
             'url' => 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
             'attribution' => $osm_attribution . ', <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
             'maxZoom' => 17,
@@ -206,13 +206,30 @@ function register_layers_setting(): void {
 add_action('init', __NAMESPACE__ . '\register_layers_setting');
 
 /**
+ * Saved layers (keyed by id) and hidden built-in ids, read and sanitized once per request.
+ *
+ * @return array{layers: array<string, array<string, mixed>>, hidden_ids: string[]}
+ */
+function get_saved_settings(): array {
+    static $settings = null;
+
+    if ($settings === null) {
+        $settings = [
+            'layers' => array_column(sanitize_custom_layers(get_option(OPTION_NAME, [])), null, 'id'),
+            'hidden_ids' => sanitize_hidden_layers(get_option(HIDDEN_OPTION_NAME, [])),
+        ];
+    }
+
+    return $settings;
+}
+
+/**
  * Built-in layers (with their saved overrides applied) followed by the custom ones.
  *
  * @return array<int, array<string, mixed>>
  */
 function get_layers(): array {
-    $saved_layers = array_column(sanitize_custom_layers(get_option(OPTION_NAME, [])), null, 'id');
-    $hidden_ids = sanitize_hidden_layers(get_option(HIDDEN_OPTION_NAME, []));
+    ['layers' => $saved_layers, 'hidden_ids' => $hidden_ids] = get_saved_settings();
     $visible_defaults = array_filter(
         get_default_layers(),
         static fn (array $layer): bool => !in_array($layer['id'], $hidden_ids, true)
@@ -249,8 +266,7 @@ function get_layers(): array {
  * @return string[]
  */
 function get_removed_values(): array {
-    $hidden_ids = sanitize_hidden_layers(get_option(HIDDEN_OPTION_NAME, []));
-    $saved_layers = array_column(sanitize_custom_layers(get_option(OPTION_NAME, [])), null, 'id');
+    ['layers' => $saved_layers, 'hidden_ids' => $hidden_ids] = get_saved_settings();
     $values = REMOVED_LAYER_URLS;
 
     foreach (get_default_layers() as $layer) {

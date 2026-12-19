@@ -8,9 +8,9 @@ if (!isset($block) || !isset($attributes)) {
 }
 
 $context = $block->context;
-$postIDs = $context['mppps/postIDs'];
-$postType = $context['mppps/postType'];
-$detailsSize = $attributes['selectedDetailsSize'];
+$postIDs = $context['mppps/postIDs'] ?? [];
+$postType = $context['mppps/postType'] ?? '';
+$detailsSize = $attributes['selectedDetailsSize'] ?? '';
 $showViewItinerary = isset($attributes['showViewItinerary']) ? (bool) $attributes['showViewItinerary'] : true;
 $showOpenInNewTab = isset($attributes['showOpenInNewTab']) ? (bool) $attributes['showOpenInNewTab'] : true;
 
@@ -21,7 +21,9 @@ if (empty($postIDs)) {
 $query = new WP_Query([
     'post_type' => $postType,
     'post__in' => $postIDs,
-    'posts_per_page' => -1
+    'posts_per_page' => -1,
+    // No pagination: skip the found rows count query
+    'no_found_rows' => true
 ]);
 
 if (!$query->have_posts()) {
@@ -61,27 +63,7 @@ while ($query->have_posts()) {
         }
     }
 
-    // Get an instance of the current Post Template block.
-    $block_instance = $block->parsed_block;
-
-    // Set the block name to one that does not correspond to an existing registered block.
-    // This ensures that for the inner instances of the Post Template block, we do not render any block supports.
-    $block_instance['blockName'] = 'core/null';
-
-    $post_type = get_post_type();
-    $filter_block_context = static function ($context) use ($post_id, $post_type) {
-        $context['postType'] = $post_type;
-        $context['postId'] = $post_id;
-
-        return $context;
-    };
-
-    // Use an early priority to so that other 'render_block_context' filters have access to the values.
-    add_filter('render_block_context', $filter_block_context, 1);
-    // Render the inner blocks of the Post Template block with `dynamic` set to `false` to prevent calling
-    // `render_callback` and ensure that no wrapper markup is included.
-    $block_content = (new WP_Block($block_instance))->render(['dynamic' => false]);
-    remove_filter('render_block_context', $filter_block_context, 1);
+    $block_content = Mappps\Blocks\render_post_inner_blocks($block, $post_id, (string) get_post_type());
 
     // Wrap the render inner blocks in a `article` element with the appropriate post classes.
     $post_classes = implode(' ', get_post_class('wp-block-post'));

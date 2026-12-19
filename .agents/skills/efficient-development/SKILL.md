@@ -1,4 +1,3 @@
-
 ---
 name: efficient-development
 description: Optimize development tasks for minimal token consumption. Use targeted file discovery, narrow code searches, minimal context, small diffs and concise reporting. Use for everyday development tasks.
@@ -41,6 +40,7 @@ Use the smallest amount of context necessary to complete the task correctly.
 ## Research
 
 When external documentation is needed:
+
 - Search official documentation first.
 - Identify the exact API or behavior involved.
 - Avoid researching unrelated features.
@@ -58,6 +58,7 @@ When external documentation is needed:
 ## Response
 
 Report only:
+
 - What changed.
 - Which files changed.
 - Important compatibility concerns.

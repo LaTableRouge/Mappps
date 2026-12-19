@@ -1,4 +1,3 @@
-
 ---
 name: wordpress-theme
 description: Develop and maintain custom WordPress themes, PHP templates, template parts, theme functions, stylesheets, scripts and frontend integrations. Use when modifying WordPress themes.
@@ -13,6 +12,7 @@ Maintain consistent, accessible and performant WordPress themes.
 ## Before coding
 
 Inspect:
+
 - Theme structure.
 - functions.php.
 - Template hierarchy.
@@ -75,6 +75,7 @@ Never assume a theme is standalone.
 ## Validation
 
 Review:
+
 - Template hierarchy.
 - Escaping.
 - Accessibility.

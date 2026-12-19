@@ -1,4 +1,3 @@
-
 ---
 name: wordpress-debug
 description: Diagnose and fix WordPress bugs, PHP errors, JavaScript issues, REST API failures, plugin conflicts, database problems and Docker development issues. Use when investigating unexpected behavior.
@@ -25,6 +24,7 @@ Do not make speculative changes.
 ## PHP debugging
 
 Inspect:
+
 - PHP errors and exceptions.
 - Type errors.
 - Undefined variables.
@@ -36,6 +36,7 @@ Inspect:
 ## WordPress debugging
 
 Check:
+
 - Plugin activation.
 - Theme compatibility.
 - Hook registration.
@@ -49,6 +50,7 @@ Check:
 ## JavaScript debugging
 
 Check:
+
 - Browser console errors when available.
 - React rendering.
 - Invalid component props.
@@ -77,6 +79,7 @@ Do not run Composer, npm or build commands.
 ## Final report
 
 Summarize:
+
 - Root cause.
 - Files modified.
 - Correction applied.

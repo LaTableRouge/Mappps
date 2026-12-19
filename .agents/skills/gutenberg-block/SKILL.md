@@ -1,4 +1,3 @@
-
 ---
 name: gutenberg-block
 description: Create and maintain custom Gutenberg blocks using React, TypeScript, block.json, WordPress block APIs, editor components and PHP rendering. Use when implementing or modifying Gutenberg blocks.
@@ -13,6 +12,7 @@ Create native Gutenberg blocks that integrate cleanly with WordPress.
 ## Before coding
 
 Inspect:
+
 - Existing block registrations.
 - block.json files.
 - Editor entry points.
@@ -26,6 +26,7 @@ Reuse existing block patterns.
 ## Block architecture
 
 Prefer:
+
 - block.json metadata.
 - Native WordPress block APIs.
 - TypeScript.
@@ -50,6 +51,7 @@ Avoid unnecessary custom abstractions.
 ## Gutenberg APIs
 
 Use native APIs when appropriate:
+
 - useBlockProps.
 - InspectorControls.
 - InnerBlocks.
@@ -73,6 +75,7 @@ Respect the project's existing WordPress version requirements.
 ## PHP rendering
 
 For dynamic blocks:
+
 - Validate attributes.
 - Escape rendered output.
 - Keep rendering logic focused.
@@ -84,6 +87,7 @@ For dynamic blocks:
 Follow the project's BEM conventions.
 
 Examples:
+
 - `inventory__row`
 - `tags-list__tag`
 - `panel__published`
@@ -101,6 +105,7 @@ Do not use ancestor-based naming.
 ## Validation
 
 Review:
+
 - Editor behavior.
 - Frontend rendering.
 - Attribute compatibility.

@@ -4,7 +4,7 @@
 	"name": "mppps/filters-toggle",
 	"title": "Filters toggle",
 	"category": "mappps",
-	"description": "The button that'wll open/close the filters.",
+	"description": "The button that opens/closes the filters.",
 	"textdomain": "mappps",
 	"ancestor": ["mppps/mappps-blocks"],
 	"parent": ["mppps/sidebar"],
@@ -36,8 +36,6 @@
 			}
 		}
 	},
-	"viewScript": "file:./assets/view.js",
 	"editorScript": "file:./assets/index.jsx",
-	"editorStyle": "file:./assets/index.css",
 	"style": "file:./assets/style-index.css"
 }

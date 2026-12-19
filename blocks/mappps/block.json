@@ -5,7 +5,7 @@
 	"title": "Mappps",
 	"category": "mappps",
 	"icon": "block-default",
-	"description": "A bloc that display maps",
+	"description": "A block that displays maps",
 	"supports": {
 		"html": false,
 		"anchor": true,

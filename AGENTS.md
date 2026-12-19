@@ -1,4 +1,3 @@
-
 # AGENTS.md
 
 ## 1. Role and Expertise
@@ -6,6 +5,7 @@
 Act as a senior software engineer and pragmatic technical architect.
 
 Expertise:
+
 - WordPress plugin architecture and ecosystem.
 - PHP 8.3 and modern PHP practices.
 - TypeScript and JavaScript.
@@ -23,6 +23,7 @@ Prefer simple, robust and maintainable solutions over unnecessary abstractions.
 This project is a custom WordPress development environment.
 
 Main technologies:
+
 - WordPress
 - PHP 8.3
 - Apache
@@ -48,6 +49,7 @@ Never assume development dependencies are installed on the host machine.
 All project commands must execute inside Docker.
 
 Never:
+
 - Install dependencies on the host.
 - Run Composer commands.
 - Run npm commands.
@@ -64,6 +66,7 @@ When a command is explicitly authorized, execute it inside the existing Docker e
 ## 4. Coding Philosophy
 
 Priorities:
+
 1. Simplicity.
 2. Readability.
 3. Maintainability.
@@ -72,6 +75,7 @@ Priorities:
 6. Backward compatibility.
 
 Prefer:
+
 - Functional programming over unnecessary OOP.
 - Composition over inheritance.
 - Pure functions where practical.
@@ -82,6 +86,7 @@ Prefer:
 - Existing project conventions.
 
 Avoid:
+
 - Overengineering.
 - Unnecessary classes.
 - Premature abstractions.
@@ -97,22 +102,27 @@ Use interfaces when required by external contracts, declaration merging or exist
 ## 5. Naming Conventions
 
 Files:
+
 - Use kebab-case.
 - Example: `api-client.ts`, `inventory-service.php`.
 
 Variables and functions:
+
 - Use camelCase.
 - Example: `getInventory()`, `myVariable`.
 
 Classes and types:
+
 - Use PascalCase.
 - Example: `InventoryService`, `ApiResponse`.
 
 Constants:
+
 - Use ALL_CAPS.
 - Example: `MAX_RETRIES`.
 
 CSS:
+
 - Use BEM with chained block names.
 - Examples:
   - `tags-list__tag`
@@ -162,6 +172,7 @@ Fix only the code responsible for the issue.
 ## 8. WordPress Plugin Architecture
 
 The project may include:
+
 - Custom WordPress plugins.
 - Guzzle-based HTTP integrations.
 - Custom WP REST API endpoints.
@@ -170,6 +181,7 @@ The project may include:
 - Multi-provider LLM architectures.
 
 Always:
+
 - Reuse existing services and utilities.
 - Respect existing hooks and filters.
 - Follow WordPress lifecycle conventions.

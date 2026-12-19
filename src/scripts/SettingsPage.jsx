@@ -138,7 +138,7 @@ export default function SettingsPage() {
 					</li>
 					<li>
 						<strong>{__('Multiple blocks:', 'mappps')}</strong>{' '}
-						{__('"Mappps" and "Mappps (blocks)" cannot cohexist on the same page. Consider choosing one or the other.', 'mappps')}
+						{__('"Mappps" and "Mappps (blocks)" cannot coexist on the same page. Consider choosing one or the other.', 'mappps')}
 					</li>
 				</ul>
 

@@ -1,4 +1,3 @@
-
 ---
 name: code-review
 description: Review PHP, WordPress, TypeScript, JavaScript, React, Gutenberg and API changes for bugs, security vulnerabilities, regressions, performance problems and maintainability. Use when reviewing changes or before completing a significant implementation.
@@ -26,6 +25,7 @@ Prioritize correctness and security over stylistic preferences.
 ## WordPress security
 
 Check:
+
 - Input validation and sanitization.
 - Contextual output escaping.
 - Nonces.
@@ -38,6 +38,7 @@ Check:
 ## PHP
 
 Check:
+
 - Incorrect type assumptions.
 - Missing return paths.
 - Unhandled exceptions.
@@ -49,6 +50,7 @@ Check:
 ## TypeScript and React
 
 Check:
+
 - Incorrect types.
 - Unnecessary any.
 - Invalid state updates.
@@ -60,6 +62,7 @@ Check:
 ## API integrations
 
 Check:
+
 - Timeouts.
 - Authentication.
 - Rate limits.

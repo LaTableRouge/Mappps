@@ -1,4 +1,3 @@
-
 ---
 name: wordpress-rest-api
 description: Design and implement WordPress REST API endpoints, Guzzle HTTP integrations, external API clients, authentication, validation and error handling. Use when working on API integrations or REST routes.
@@ -13,6 +12,7 @@ Implement secure and predictable API integrations using WordPress REST API conve
 ## WordPress REST endpoints
 
 Always:
+
 - Register routes using register_rest_route().
 - Define a namespace and version.
 - Define permission_callback.
@@ -35,6 +35,7 @@ Always:
 ## Guzzle
 
 Before implementing a client:
+
 1. Inspect existing HTTP client abstractions.
 2. Reuse existing Guzzle configuration.
 3. Check timeout and connection timeout settings.
@@ -42,6 +43,7 @@ Before implementing a client:
 5. Preserve existing error conventions.
 
 Prefer:
+
 - Explicit timeouts.
 - Centralized client configuration.
 - Typed request and response handling.
@@ -50,6 +52,7 @@ Prefer:
 - Dependency injection where useful.
 
 Avoid:
+
 - Creating a new client for every request.
 - Hardcoded credentials.
 - Infinite retries.
@@ -59,6 +62,7 @@ Avoid:
 ## Multi-provider architectures
 
 When working with multiple API providers:
+
 - Separate provider-specific implementations.
 - Keep shared contracts explicit.
 - Normalize responses at the appropriate boundary.
@@ -71,6 +75,7 @@ Prefer composition and functional transformations.
 ## Error handling
 
 Distinguish:
+
 - Connection errors.
 - Timeouts.
 - Authentication errors.
@@ -91,6 +96,7 @@ Never silently convert an API failure into a successful response.
 ## Validation
 
 Review:
+
 - Route permissions.
 - Parameter validation.
 - HTTP status codes.

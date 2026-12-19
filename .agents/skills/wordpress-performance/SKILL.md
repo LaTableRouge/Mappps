@@ -1,4 +1,3 @@
-
 ---
 name: wordpress-performance
 description: Analyze and optimize WordPress performance, PHP execution, SQL queries, WP_Query, caching, HTTP requests, Gutenberg assets and frontend loading. Use when investigating slow pages or expensive operations.
@@ -13,6 +12,7 @@ Improve measurable performance without compromising functionality.
 ## Before optimizing
 
 Identify:
+
 - The affected execution path.
 - The expensive operation.
 - Its frequency.
@@ -25,6 +25,7 @@ Do not optimize based on assumptions alone.
 ## Database
 
 Inspect:
+
 - Repeated queries.
 - N+1 query patterns.
 - Expensive joins.
@@ -33,6 +34,7 @@ Inspect:
 - Inefficient WP_Query usage.
 
 Prefer:
+
 - WordPress database APIs.
 - Appropriate indexes when justified.
 - Query reuse.
@@ -53,6 +55,7 @@ Never modify database schema without approval.
 ## Caching
 
 Evaluate:
+
 - Object cache.
 - Transients.
 - Persistent caching.

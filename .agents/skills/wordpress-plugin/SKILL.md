@@ -1,4 +1,3 @@
-
 ---
 name: wordpress-plugin
 description: Develop and maintain custom WordPress plugins using PHP 8.3, WordPress APIs, hooks, filters, secure architecture, services and dependency injection. Use when creating or modifying plugin functionality.
@@ -32,6 +31,7 @@ Do not create a new architecture if an existing one already solves the problem.
 ## WordPress APIs
 
 Prefer native WordPress APIs for:
+
 - Hooks and filters.
 - Options and metadata.
 - Transients and caching.
@@ -82,6 +82,7 @@ Never reinvent an existing WordPress feature without justification.
 ## Validation
 
 Review:
+
 - Security.
 - WordPress compatibility.
 - Error handling.

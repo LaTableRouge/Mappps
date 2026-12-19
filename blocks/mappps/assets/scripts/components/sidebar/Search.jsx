@@ -9,14 +9,11 @@ export default function Search({ limitedSearch, setMobileIsMapDisplayed, setSear
 
 	// Close search results on click outside
 	const mobileMenuRef = useRef()
-	const closeOpenMenus = useCallback(
-		(e) => {
-			if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
-				setShowResults(false)
-			}
-		},
-		[]
-	)
+	const closeOpenMenus = useCallback((e) => {
+		if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
+			setShowResults(false)
+		}
+	}, [])
 	useEffect(() => {
 		// Use the element's own document: in the iframed editor, the block lives in the canvas iframe
 		const ownerDocument = mobileMenuRef.current?.ownerDocument ?? document

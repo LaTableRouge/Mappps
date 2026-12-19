@@ -8,64 +8,34 @@ if (!defined('ABSPATH')) {
     exit;
 } // Exit if accessed directly
 
+/**
+ * Registers the blocks from their built `block.json` files (one folder per block).
+ * Behind the scenes, it also registers their assets so they can be enqueued
+ * in the corresponding context.
+ *
+ * @see https://developer.wordpress.org/reference/functions/register_block_type/
+ */
 function register_react_blocks(): void {
-    /**
-     * Registers the blocks using the metadata loaded from the `block.json` files.
-     * Behind the scenes, it registers also all assets so they can be enqueued
-     * through the block editor in the corresponding context.
-     *
-     * @see https://developer.wordpress.org/reference/functions/register_block_type/
-     */
-    $blocks = [];
-    $blocks = glob(MPPPS_BLOCKS_PATH . '/**/block.json');
+    $block_files = glob(MPPPS_BLOCKS_PATH . '/*/block.json') ?: [];
 
-    if (!empty($blocks)) {
-        foreach ($blocks as $block) {
-            if (file_exists($block)) {
+    // Read by the frontend view scripts to query the REST API
+    $frontend_data = [
+        'url' => get_site_url(),
+        'rest_url' => get_rest_url(null, ''),
+    ];
 
-                // Get all the block metadata
-                $metadata = wp_json_file_decode($block, ['associative' => true]);
-                if (!is_array($metadata) || empty($metadata['name'])) {
-                    continue;
-                }
+    foreach ($block_files as $block_file) {
+        $block_type = register_block_type(wp_normalize_path($block_file));
+        if (!$block_type instanceof \WP_Block_Type) {
+            continue;
+        }
 
-                // Register the block
-                $metadata['file'] = wp_normalize_path(realpath($block));
-                register_block_type($metadata['file']);
+        foreach ([...$block_type->editor_script_handles, ...$block_type->view_script_handles] as $handle) {
+            wp_set_script_translations($handle, 'mappps', MPPPS_LANG_PATH);
+        }
 
-                // Handle translation for the block
-                $scriptEditorHandle = generate_block_asset_handle($metadata['name'], 'editorScript');
-                $scriptHandle = generate_block_asset_handle($metadata['name'], 'viewScript');
-                $handles = [];
-                if (!empty($scriptEditorHandle)) {
-                    $handles[] = $scriptEditorHandle;
-                }
-                if (!empty($scriptHandle)) {
-                    $handles[] = $scriptHandle;
-                }
-
-                if (!empty($handles)) {
-                    foreach ($handles as $handle) {
-                        wp_set_script_translations(
-                            $handle,
-                            'mappps',
-                            MPPPS_PATH . 'lang'
-                        );
-                    }
-                }
-
-                // `fw_data` is only read by the frontend view scripts
-                if (!empty($scriptHandle)) {
-                    wp_localize_script(
-                        $scriptHandle,
-                        'fw_data',
-                        [
-                            'url' => get_site_url(),
-                            'rest_url' => get_rest_url(null, ''),
-                        ]
-                    );
-                }
-            }
+        foreach ($block_type->view_script_handles as $handle) {
+            wp_localize_script($handle, 'fw_data', $frontend_data);
         }
     }
 }

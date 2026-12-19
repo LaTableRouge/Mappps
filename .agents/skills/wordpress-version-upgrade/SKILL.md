@@ -1,4 +1,3 @@
-
 ---
 name: wordpress-version-upgrade
 description: Audit and update WordPress themes and plugins for compatibility with new WordPress versions. Analyze official release notes, deprecated APIs, changed behavior, PHP compatibility, Gutenberg changes and backward compatibility. Use when upgrading a theme or plugin to a new WordPress version.
@@ -36,6 +35,7 @@ Inspect only relevant areas:
 - JavaScript and WordPress packages.
 
 Distinguish:
+
 - Breaking changes.
 - Deprecations.
 - New optional capabilities.
@@ -76,6 +76,7 @@ Never claim compatibility has been fully verified without testing.
 ## Final report
 
 Provide:
+
 1. Relevant WordPress changes.
 2. Impact on the project.
 3. Files modified.
