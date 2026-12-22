@@ -42,3 +42,34 @@ function render_post_inner_blocks(\WP_Block $block, int $post_id, string $post_t
 
     return $block_content;
 }
+
+/**
+ * Coordinates of a post, resolved like `normalizeMapPost()` (src/helpers/scripts/functions.ts):
+ * `lat`/`lng` meta, then the `mappps_lat`/`mappps_lng` meta as a fallback, then the ACF/SCF fields override both.
+ *
+ * @return array{lat: mixed, lng: mixed}
+ */
+function get_post_coordinates(int $post_id): array {
+    $lat = get_post_meta($post_id, 'lat', true);
+    $lng = get_post_meta($post_id, 'lng', true);
+
+    if (empty($lat) || empty($lng)) {
+        $mappps_lat = get_post_meta($post_id, 'mappps_lat', true);
+        $mappps_lng = get_post_meta($post_id, 'mappps_lng', true);
+        if (!empty($mappps_lat) && !empty($mappps_lng)) {
+            $lat = $mappps_lat;
+            $lng = $mappps_lng;
+        }
+    }
+
+    if (function_exists('get_field')) {
+        $acf_lat = get_field('mappps_lat', $post_id);
+        $acf_lng = get_field('mappps_lng', $post_id);
+        if (!empty($acf_lat) && !empty($acf_lng)) {
+            $lat = $acf_lat;
+            $lng = $acf_lng;
+        }
+    }
+
+    return ['lat' => $lat, 'lng' => $lng];
+}

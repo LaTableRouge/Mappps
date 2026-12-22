@@ -36,6 +36,6 @@
 			}
 		}
 	},
-	"editorScript": "file:./assets/index.jsx",
+	"editorScript": "file:./assets/index.tsx",
 	"style": "file:./assets/style-index.css"
 }

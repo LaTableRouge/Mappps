@@ -45,23 +45,13 @@ function enqueue_assets(string $admin_page): void {
     // The map layers manager uses @wordpress/components
     $style_dependencies = $is_map_layers_page ? ['wp-components'] : [];
 
-    if (is_rtl()) {
-        wp_enqueue_style(
-            $styles_handle,
-            MPPPS_URL . 'build/index-rtl.css',
-            $style_dependencies,
-            $asset['version'],
-            'screen'
-        );
-    }else {
-        wp_enqueue_style(
-            $styles_handle,
-            MPPPS_URL . 'build/index.css',
-            $style_dependencies,
-            $asset['version'],
-            'screen'
-        );
-    }
+    wp_enqueue_style(
+        $styles_handle,
+        MPPPS_URL . (is_rtl() ? 'build/index-rtl.css' : 'build/index.css'),
+        $style_dependencies,
+        $asset['version'],
+        'screen'
+    );
 
     wp_set_script_translations(
         $scripts_handle,

@@ -78,6 +78,6 @@
 			"default": false
 		}
 	},
-	"editorScript": "file:./assets/index.jsx",
+	"editorScript": "file:./assets/index.tsx",
 	"editorStyle": "file:./assets/index.css"
 }

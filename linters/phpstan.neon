@@ -5,5 +5,8 @@ parameters:
     level: 5
     bootstrapFiles:
         - phpstan-bootstrap.php
+    # lint-staged only passes the staged files: scan the plugin sources so their constants/functions are always known
+    scanDirectories:
+        - ../includes
     excludePaths:
         - ../vendor/*

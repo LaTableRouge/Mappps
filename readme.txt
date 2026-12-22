@@ -37,11 +37,11 @@ Mappps includes both a simple map block and an advanced composable block, with s
 
 This plugin includes two distinct blocks to cater to different user needs:
 
-1. **Simple Block**:
+1. **Mappps**:
    - Designed for ease of use with minimal customization options.
    - Ideal for users who want a quick and straightforward way to add a map or store locator to their site.
 
-2. **Complex Block**:
+2. **Mappps (blocks)**:
    - Offers multiple inner blocks for advanced customization.
    - Allows for detailed personalization, including custom markers, advanced filtering, and more.
    - Best suited for users who require a highly tailored map experience.
@@ -123,6 +123,14 @@ Depending on which library is called first, the other takes priority and the fir
 * Removed the CartoDB layers (an API key is now required). Maps using them now show the first available layer.
 * Removed "OSM Mapnik" (same layer as "OSM").
 * Correct attribution for each tile provider.
+* Fixed the loader spinning forever when the posts could not be loaded or none were found.
+* Fixed the "Post details" buttons (expand, new tab, itinerary, close) missing when no details size was set.
+* Fixed the itinerary link using different coordinates than the marker for ACF/SCF posts.
+* Fixed the ACF/SCF marker picture being ignored in the editor preview.
+* Fixed the filters reset and the filters selection altering the saved block data.
+* Fixed the marker offset after switching between mobile and desktop views.
+* Lighter frontend REST requests for the "Mappps (blocks)" block.
+* Scripts migrated to TypeScript, code cleanup and shared helpers.
 
 = 1.7.8 =
 * Released: August 13, 2026

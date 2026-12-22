@@ -196,8 +196,8 @@
 	},
 	"textdomain": "mappps",
 	"keywords": ["mppps", "maps", "leaflet", "mappps"],
-	"viewScript": "file:./assets/view.js",
-	"editorScript": "file:./assets/index.jsx",
+	"viewScript": "file:./assets/view.tsx",
+	"editorScript": "file:./assets/index.tsx",
 	"editorStyle": "file:./assets/index.css",
 	"style": "file:./assets/style-index.css",
 	"viewStyle": "file:./assets/view.css"

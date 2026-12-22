@@ -28,6 +28,7 @@ jobs:
       - name: Compile CSS and Javascript
         run: |
           npm ci --ignore-scripts --legacy-peer-deps
+          npm run typecheck
           npm run build
           npm run build:blocks
 

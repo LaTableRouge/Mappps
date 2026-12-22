@@ -1,31 +1,42 @@
 # Mappps plugin
 
-![WordPress Version](https://img.shields.io/badge/wordpress-%3E%3D%206.2-blue)
+![WordPress Version](https://img.shields.io/badge/wordpress-%3E%3D%206.6-blue)
 ![Node](https://img.shields.io/badge/node-%3E%3D%2018-brightgreen)
 ![PHP](https://img.shields.io/badge/php-%5E8.0-blue)
 
 Mappps, is a plugin designed to display maps with the help of Leaflet.
-It's main purpose is to quickly make store locator for Wordpress webistes.
+It's main purpose is to quickly make store locator for Wordpress websites.
 
 ## Development Guide
 
 ### Installing Dependencies
 
-If not already done, run `npm install` in this directory
+If not already done, run `npm install` and `composer install` in this directory (inside the Docker container when using the Docker environment).
 
 ### 🧙‍♂️ Development Scripts
 
-We use vite.js and wp-scripts to facilitate and optimize our development.
+The scripts are written in TypeScript (`.ts` / `.tsx`) and compiled with [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) (Babel strips the types, no custom webpack config is needed).
 
-The list of development scripts is listed below:
+| NPM Command          | Action                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| npm run build        | compiles the settings pages (`src/`) into the **build/** directory.                             |
+| npm run watch        | same as `build`, recompiling on each change.                                                    |
+| npm run build:blocks | compiles the blocks (`blocks/`) into the **build/blocks/** directory.                           |
+| npm run watch:blocks | same as `build:blocks`, recompiling on each change.                                             |
+| npm run typecheck    | type-checks the whole project with `tsc --noEmit` (the build does not check types).             |
+| npm run lint:js      | lints and fixes the scripts (\*.ts, \*.tsx, \*.js, \*.jsx) with ESLint.                         |
+| npm run lint:scss    | lints and fixes the styles (\*.scss) with Stylelint.                                            |
+| npm run beautify:all | runs Prettier and the linters on the scripts, styles, JSON, Markdown and PHP files.             |
+| npm run plugin-zip   | creates the plugin zip archive.                                                                 |
 
-| NPM Command          | Action                                                                                                                                               |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm run prod         | compiles `mappps` plugin files (\*.scss, \*.js) and deploys static files to the **build/** directory of the plugin.                                  |
-| npm run build        | lints, formats, and compiles `mappps` plugin files (\*.php, \*.scss, \*.js) and deploys static files to the **build/** directory of the plugin.      |
-| npm run watch        | starts a local development server accessible directly on **local.your-host.com**, compiles and reloads static files (\*.scss, \*.js) on each change. |
-| npm run watch:blocks | compiles blocks files (\*.scss, \*.js, \*.jsx) and deploys static files to the **build/** directory.                                                 |
-| npm run build:blocks | lints, formats, and compiles blocks files (\*.scss, \*.js, \*.jsx) and deploys static files to the **build/** directory.                             |
+The CI (`.github/workflows/build-plugin.yml`) runs `npm run typecheck` before building.
+
+### TypeScript
+
+- The configuration lives in [tsconfig.json](./tsconfig.json) (strict mode, `allowJs` so JS and TS files can coexist).
+- Shared types are in `src/types/` (`blocks.ts`, `map.ts`, `tile-layer.ts`, `global.d.ts` for the `window` globals and the `mppps-*` document events).
+- Each block declares its attributes in `assets/scripts/types.ts`, matching its `block.json`.
+- Shared helpers and hooks are in `src/helpers/scripts/` (`functions.ts`, `use-global-state.ts`, `use-queried-posts.ts`, `use-inner-blocks.ts`, `use-resize-observer.ts`).
 
 ### Creating REACT Blocks
 
@@ -57,19 +68,20 @@ wp i18n make-json lang/ --no-purge --allow-root
   - <https://dev.to/manojspace/react-19-automatic-optimization-goodbye-memo-usememo-and-usecallback-555h>
   - <https://dev.to/manojspace/react-19-vs-react-18-performance-improvements-and-migration-guide-5h85>
 
-- [ ] all blocks typescript conversion
-  - [ ] filters
-  - [ ] filters-toggle
-  - [ ] loader
-  - [ ] map
-  - [ ] mappps
-  - [ ] mappps-blocks
-  - [ ] markers
-  - [ ] mobile-toggles
-  - [ ] post-details
-  - [ ] post-template
-  - [ ] search-bar
-  - [ ] sidebar
+- [x] all blocks typescript conversion
+  - [x] filters
+  - [x] filters-toggle
+  - [x] loader
+  - [x] map
+  - [x] mappps
+  - [x] mappps-blocks
+  - [x] markers
+  - [x] mobile-toggles
+  - [x] post-details
+  - [x] post-template
+  - [x] search-bar
+  - [x] sidebar
+- [ ] disable `allowJs` once the remaining JS (vendored `leaflet.markercluster`) is typed or isolated
 
 ### Documentation
 

@@ -43,7 +43,7 @@
 			}
 		}
 	},
-	"editorScript": "file:./assets/index.jsx",
+	"editorScript": "file:./assets/index.tsx",
 	"editorStyle": "file:./assets/index.css",
 	"style": "file:./assets/style-index.css"
 }

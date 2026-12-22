@@ -5,6 +5,7 @@ const eslintPluginUnusedImports = require('eslint-plugin-unused-imports')
 const { defineConfig, globalIgnores } = require('eslint/config')
 const js = require('@eslint/js')
 const globals = require('globals')
+const tseslint = require('typescript-eslint')
 
 module.exports = defineConfig([
 	globalIgnores(['**/static/*', '**/build/*', '**/dist/*', 'linters/*', 'webpack.config.js']),
@@ -90,6 +91,23 @@ module.exports = defineConfig([
 					caseSensitive: false
 				}
 			]
+		}
+	},
+	{
+		name: 'eslint-config-typescript',
+		files: ['**/*.{ts,tsx}'],
+		languageOptions: {
+			parser: tseslint.parser
+		},
+		plugins: {
+			'@typescript-eslint': tseslint.plugin
+		},
+		rules: {
+			// Handled by the TypeScript compiler (`npm run typecheck`), which knows about types and globals
+			'no-undef': 'off',
+			'no-unused-vars': 'off',
+			'@typescript-eslint/no-unused-vars': 'error',
+			'@typescript-eslint/no-explicit-any': 'error'
 		}
 	}
 ])

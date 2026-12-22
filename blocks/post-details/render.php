@@ -8,9 +8,8 @@ if (!isset($block) || !isset($attributes)) {
 }
 
 $context = $block->context;
-$postIDs = $context['mppps/postIDs'] ?? [];
+$postIDs = array_map('intval', (array) ($context['mppps/postIDs'] ?? []));
 $postType = $context['mppps/postType'] ?? '';
-$detailsSize = $attributes['selectedDetailsSize'] ?? '';
 $showViewItinerary = isset($attributes['showViewItinerary']) ? (bool) $attributes['showViewItinerary'] : true;
 $showOpenInNewTab = isset($attributes['showOpenInNewTab']) ? (bool) $attributes['showOpenInNewTab'] : true;
 
@@ -36,36 +35,16 @@ while ($query->have_posts()) {
     $query->the_post();
     $post_id = get_the_ID();
 
-    if (!in_array($post_id, $postIDs)) {
+    // WP_Query can prepend sticky posts that are not in `post__in`
+    if (!in_array($post_id, $postIDs, true)) {
         continue;
     }
 
-    $lat = get_post_meta($post_id, 'lat', true);
-    $lng = get_post_meta($post_id, 'lng', true);
-
-    // Fallback to mappps_lat/mappps_lng meta fields if lat/lng are not available
-    if (empty($lat) || empty($lng)) {
-        $mappps_lat = get_post_meta($post_id, 'mappps_lat', true);
-        $mappps_lng = get_post_meta($post_id, 'mappps_lng', true);
-        if (!empty($mappps_lat) && !empty($mappps_lng)) {
-            $lat = $mappps_lat;
-            $lng = $mappps_lng;
-        }
-    }
-
-    // Fallback to ACF fields if available
-    if ((empty($lat) || empty($lng)) && function_exists('get_field')) {
-        $acf_lat = get_field('mappps_lat', $post_id);
-        $acf_lng = get_field('mappps_lng', $post_id);
-        if (!empty($acf_lat) && !empty($acf_lng)) {
-            $lat = $acf_lat;
-            $lng = $acf_lng;
-        }
-    }
+    ['lat' => $lat, 'lng' => $lng] = Mappps\Blocks\get_post_coordinates($post_id);
 
     $block_content = Mappps\Blocks\render_post_inner_blocks($block, $post_id, (string) get_post_type());
 
-    // Wrap the render inner blocks in a `article` element with the appropriate post classes.
+    // Core post classes, added to the rendered `article`
     $post_classes = implode(' ', get_post_class('wp-block-post'));
 
     // Build CTA header
@@ -121,15 +100,19 @@ while ($query->have_posts()) {
         </button>
     </div>';
 
-    // Replace article tag with shrinked version
-    $article_open = '<article class="wp-block-mppps-post-details" style="--details-size:' . esc_attr($detailsSize) . '">';
-    $article_open_shrinked = '<article class="wp-block-mppps-post-details" style="--details-size:' . esc_attr($detailsSize) . '" data-expanded="false">';
-    $block_content = str_replace($article_open, $article_open_shrinked . $cta_header, $block_content);
+    // Insert the CTA header right after the opening tag, whatever its attributes (anchor, custom classes…)
+    $block_content = preg_replace_callback(
+        '/<article\b[^>]*\bwp-block-mppps-post-details\b[^>]*>/',
+        static fn (array $matches): string => $matches[0] . $cta_header,
+        $block_content,
+        1
+    ) ?? $block_content;
 
     // Process HTML
     $block_html = new WP_HTML_Tag_Processor($block_content);
     if ($block_html->next_tag(['class_name' => 'wp-block-mppps-post-details'])) {
         $block_html->add_class($post_classes);
+        $block_html->set_attribute('data-expanded', 'false');
         $block_html->set_attribute('data-wp-key', 'post-details-item-' . $post_id);
         $block_html->set_attribute('data-hidden', 'true');
     }

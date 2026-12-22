@@ -8,7 +8,7 @@ if (!isset($block) || !isset($attributes)) {
 }
 
 $context = $block->context;
-$postIDs = $context['mppps/postIDs'] ?? [];
+$postIDs = array_map('intval', (array) ($context['mppps/postIDs'] ?? []));
 $postType = $context['mppps/postType'] ?? '';
 $stickyParams = $context['mppps/stickyParams'] ?? '';
 $order = $context['mppps/orderParams'] ?? 'desc';
@@ -44,13 +44,14 @@ while ($query->have_posts()) {
     $query->the_post();
     $post_id = get_the_ID();
 
-    if (!in_array($post_id, $postIDs)) {
+    // WP_Query can prepend sticky posts that are not in `post__in`
+    if (!in_array($post_id, $postIDs, true)) {
         continue;
     }
 
     $block_content = Mappps\Blocks\render_post_inner_blocks($block, $post_id, (string) get_post_type());
 
-    // Wrap the render inner blocks in a `article` element with the appropriate post classes.
+    // Core post classes, added to the rendered `article`
     $post_classes = implode(' ', get_post_class('wp-block-post'));
 
     // Process HTML

@@ -22,10 +22,9 @@ if (!defined('ABSPATH')) {
  * @param string $plugin_file The plugin file.
  * @return array Modified plugin action links.
  */
-
 function add_settings_link(array $actions, string $plugin_file): array {
     if ($plugin_file === plugin_basename(\MPPPS_BASE_FILE)) {
-        $url = admin_url('admin.php?page=mppps_admin');
+        $url = admin_url('admin.php?page=' . ADMIN_PAGE_SLUG);
         $actions[] = sprintf(
             '<a href="%s" aria-label="%s">%s</a>',
             esc_url($url),
