@@ -16,8 +16,8 @@ if (!defined('ABSPATH')) {
  * Requires at least: 6.6
  * Tested up to: 7.2
  * Requires PHP: 8.0
- * Version: 1.7.8
- * Stable tag: 1.7.8
+ * Version: 1.8.0
+ * Stable tag: 1.8.0
  * Text Domain: mappps
  * Domain Path: /lang
  * License: GPLv2 or later
