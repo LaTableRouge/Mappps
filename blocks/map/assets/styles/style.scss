@@ -34,6 +34,7 @@ html[dir='rtl'] {
   @include meta.load-css('components/mapControls');
   @include meta.load-css('components/popup');
   @include meta.load-css('components/rectangle');
+  @include meta.load-css('components/shape');
 
   & > div {
     display: grid;

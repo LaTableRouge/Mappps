@@ -17,6 +17,7 @@ module.exports = defineConfig([
 			globals: {
 				wp: true,
 				wpchildparams: true,
+				fw_data: true,
 				jQuery: true,
 				...globals.browser,
 				...globals.node

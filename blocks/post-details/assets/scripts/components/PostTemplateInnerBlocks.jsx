@@ -58,7 +58,9 @@ const TEMPLATE = [
 							moreText: __('Read more', 'mappps'),
 							excerptLength: 100
 						}
-					]
+					],
+					// Renders nothing for posts without elevation data
+					['mppps/elevation-profile']
 				]
 			]
 		]

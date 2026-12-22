@@ -1,6 +1,8 @@
 import { store as coreStore, useEntityRecords } from '@wordpress/core-data'
 import { useSelect } from '@wordpress/data'
 import { useMemo } from '@wordpress/element'
+
+import { hasLocation, normalizeRecord } from '../../../../../../../src/helpers/scripts/normalize-record'
 // Get posts/records by Post Types, Taxonomies & Categories
 export default function GetPosts(query) {
 	const globRecords = []
@@ -111,52 +113,11 @@ export default function GetPosts(query) {
 	// Use useEntityRecords with the stable query object
 	const { hasResolved, records } = useEntityRecords('postType', postType, queryObject)
 
+	// Memoized to keep stable references across renders
+	const filteredRecords = useMemo(() => (records?.length ? records.map(normalizeRecord).filter(hasLocation) : []), [records])
+
 	if (hasResolved) {
-		if (records?.length) {
-			const filteredRecords = records
-				.map((record) => {
-					// Ensure meta object exists
-					const meta = record.meta || {}
-
-					// Use mappps_lat/mappps_lng meta fields if lat/lng are not available
-					if ((!meta.lat || !meta.lng) && meta.mappps_lat && meta.mappps_lng) {
-						return {
-							...record,
-							meta: {
-								...meta,
-								lat: Number(meta.mappps_lat),
-								lng: Number(meta.mappps_lng)
-							}
-						}
-					}
-
-					// Handle ACF/SCF coordinates fields
-					if ('acf' in record) {
-						if (record.acf?.mappps_lat && record.acf?.mappps_lng) {
-							return {
-								...record,
-								meta: {
-									...meta,
-									lat: Number(record.acf.mappps_lat),
-									lng: Number(record.acf.mappps_lng)
-								}
-							}
-						}
-						if (record.acf?.mappps_marker) {
-							return {
-								...record,
-								meta: {
-									...meta,
-									marker: record.acf.mappps_marker
-								}
-							}
-						}
-					}
-					return record
-				})
-				.filter((record) => record.meta?.lat && record.meta?.lng)
-			globRecords.push(...filteredRecords)
-		}
+		globRecords.push(...filteredRecords)
 	}
 
 	return {

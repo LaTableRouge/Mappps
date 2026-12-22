@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Register the Mappps post meta (coordinates and marker image).
+ * Register the Mappps post meta (coordinates, marker image and GeoJSON shapes).
  *
  * @package Mappps
  * @subpackage CustomFields
@@ -18,6 +18,25 @@ if (!defined('ABSPATH')) {
 
 const COORDINATES_META_KEYS = ['lat', 'lng', 'mappps_lat', 'mappps_lng'];
 const MARKER_META_KEY = 'mappps_marker';
+
+/**
+ * Validate a GeoJSON string: returns the re-encoded JSON, or an empty string when invalid.
+ */
+function sanitize_geojson(mixed $value): string {
+    if (!is_string($value) || trim($value) === '') {
+        return '';
+    }
+
+    // Decode as objects so empty `{}` (e.g. properties) round-trip unchanged.
+    $data = json_decode($value);
+    if (!$data instanceof \stdClass || !in_array($data->type ?? null, \Mappps\GeoJson\TYPES, true)) {
+        return '';
+    }
+
+    $encoded = wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+    return is_string($encoded) ? $encoded : '';
+}
 
 /**
  * Register the meta on every REST-enabled post type that supports the editor and custom fields.
@@ -43,6 +62,12 @@ function register_post_meta_fields(): void {
         register_post_meta($post_type, MARKER_META_KEY, array_merge($common_args, [
             'type' => 'string',
             'description' => __('Mappps custom image field for posts/pages', 'mappps'),
+        ]));
+
+        register_post_meta($post_type, \Mappps\GeoJson\META_KEY, array_merge($common_args, [
+            'type' => 'string',
+            'description' => __('Mappps GeoJSON shapes (markers, circles, lines, polygons) for posts/pages', 'mappps'),
+            'sanitize_callback' => __NAMESPACE__ . '\sanitize_geojson',
         ]));
     }
 }

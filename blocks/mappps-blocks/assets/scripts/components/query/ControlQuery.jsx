@@ -23,6 +23,7 @@ import { __experimentalToolsPanel as ToolsPanel, Button, Notice } from '@wordpre
 import { memo, useCallback, useEffect, useState } from '@wordpress/element'
 import { __ } from '@wordpress/i18n'
 
+import { hasLocation } from '../../../../../../src/helpers/scripts/normalize-record'
 // import FormTokenAuthor from './controls/FormTokenAuthor'
 import { FormTokenTaxonomy } from './controls/FormTokenTaxonomy'
 import RangePerPage from './controls/RangePerPage'
@@ -117,9 +118,8 @@ function usePostsAndTerms(query, taxonomies, terms, termsResolved, setAttributes
 	// Only update when taxonomies or terms change, not when posts change
 	useEffect(() => {
 		if (termsResolved && Object.keys(terms).length && taxonomies?.length && postsResolved) {
-			// Build filter terms based on posts with lat/lng coordinates only
-			// Filter posts to only include those with coordinates
-			const postsWithCoordinates = posts.filter((post) => !!post.meta?.lat && !!post.meta?.lng)
+			// Build filter terms based on posts displayed on the map only (coordinates or GeoJSON shapes)
+			const postsOnMap = posts.filter(hasLocation)
 
 			const allTerms = {}
 			taxonomies.forEach(({ name, rest_base: restBase, slug }) => {
@@ -127,7 +127,7 @@ function usePostsAndTerms(query, taxonomies, terms, termsResolved, setAttributes
 				if (associatedTerms?.length > 1) {
 					// Filter terms to only include those used by posts with coordinates
 					const usedTerms = associatedTerms.filter((term) => {
-						return postsWithCoordinates.some((post) => {
+						return postsOnMap.some((post) => {
 							const postTerms = post[restBase] || []
 							return postTerms.includes(term.id)
 						})

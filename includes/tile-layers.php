@@ -72,6 +72,20 @@ function get_default_layers(): array {
             'attribution' => $osm_attribution . ', <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
             'maxZoom' => 17,
         ],
+        [
+            'id' => 'cyclosm',
+            'label' => __('CyclOSM', 'mappps'),
+            'url' => 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
+            'attribution' => $osm_attribution . ', <a href="https://www.cyclosm.org">CyclOSM</a>, tiles by <a href="https://openstreetmap.fr">OpenStreetMap France</a>',
+            'maxZoom' => 20,
+        ],
+        [
+            'id' => 'ign-plan-v2',
+            'label' => __('Plan IGN v2 (France)', 'mappps'),
+            'url' => 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+            'attribution' => '&copy; <a href="https://www.ign.fr">IGN</a> – <a href="https://geoservices.ign.fr">Géoplateforme</a>',
+            'maxZoom' => 18,
+        ],
     ];
 }
 

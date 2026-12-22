@@ -1,4 +1,12 @@
+import { escapeAttribute } from '@wordpress/escape-html'
 import L from 'leaflet'
+
+// Only http(s) or relative URLs are allowed as marker picture source
+const sanitizePictureUrl = (url) => {
+	const value = String(url ?? '').trim()
+
+	return /^(https?:)?\/\//i.test(value) || value.startsWith('/') ? value : ''
+}
 
 export default function IconCustom({ cluster, haveShadow = false, isSelected = false, markerSize = 40, picture, type = '' }) {
 	const aspectRatio = 1
@@ -16,8 +24,8 @@ export default function IconCustom({ cluster, haveShadow = false, isSelected = f
 	const html = `
     <div class="marker-icon">
       <img
-        src="${picture.url}"
-        alt="${picture.alt}"
+        src="${escapeAttribute(sanitizePictureUrl(picture?.url))}"
+        alt="${escapeAttribute(String(picture?.alt ?? ''))}"
         width="${width}"
         height="${height}"
         class="marker-icon__image"

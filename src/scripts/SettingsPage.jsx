@@ -24,6 +24,9 @@ export default function SettingsPage() {
 								<a href="#creating-posts-with-location-data">{__('Creating Posts with Location Data', 'mappps')}</a>
 							</li>
 							<li>
+								<a href="#shapes-and-paths">{__('Shapes, paths and multiple markers (GeoJSON)', 'mappps')}</a>
+							</li>
+							<li>
 								<a href="#displaying-the-map">{__('Displaying the Map', 'mappps')}</a>
 							</li>
 							<li>
@@ -72,6 +75,61 @@ export default function SettingsPage() {
 						<strong>{__('Publish the Post:', 'mappps')}</strong> {__('Once all details are filled in, click on "Publish".', 'mappps')}
 					</li>
 				</ol>
+
+				<h4 id="shapes-and-paths">{__('Shapes, paths and multiple markers (GeoJSON)', 'mappps')}</h4>
+				<p>
+					{__(
+						'To display polygons, circles, paths (e.g. hiking trails) or several markers for a post, add a custom field named "mappps_geojson" (or an ACF/SCF "Textarea" field with the same name and "New Lines" set to "No Formatting") and paste GeoJSON data as its value.',
+						'mappps'
+					)}
+				</p>
+				<ul>
+					<li>
+						<strong>{__('GeoJSON only:', 'mappps')}</strong>{' '}
+						{__('The value must be a GeoJSON "FeatureCollection", "Feature" or geometry. Invalid JSON or any other format is emptied when the post is saved.', 'mappps')}
+					</li>
+					<li>
+						<strong>{__('Other formats:', 'mappps')}</strong>{' '}
+						{__('GPX, KML or CSV files must be converted first, for example on geojson.io. GeoJSON exports from hiking apps can be pasted as-is.', 'mappps')}
+					</li>
+					<li>
+						<strong>{__('Coordinates order:', 'mappps')}</strong>{' '}
+						{__('GeoJSON uses [longitude, latitude], the reverse of the "lat"/"lng" fields. An optional 3rd value is the elevation in meters.', 'mappps')}
+					</li>
+					<li>
+						<strong>{__('Rendering:', 'mappps')}</strong>{' '}
+						{__(
+							'"Point" features are displayed as markers, or as circles when a "radius" property (in meters) is set. "LineString"/"MultiLineString" features are displayed as paths and "Polygon"/"MultiPolygon" features as areas. A marker is added automatically at the start and end of each path (only one when both are at the exact same position).',
+							'mappps'
+						)}
+					</li>
+					<li>
+						<strong>{__('Styles:', 'mappps')}</strong>{' '}
+						{__(
+							'Optional feature properties: "color", "weight", "opacity", "fillColor", "fillOpacity" and "dashArray". Other properties are ignored. Without colors, the marker color is used.',
+							'mappps'
+						)}
+					</li>
+					<li>
+						<strong>{__('Elevation:', 'mappps')}</strong>{' '}
+						{__(
+							'Paths with elevation can display their stats and elevation chart: add the "Elevation Profile" block inside the "Post Details" or "Post Template" blocks.',
+							'mappps'
+						)}
+					</li>
+					<li>
+						<strong>{__('With "lat"/"lng":', 'mappps')}</strong>{' '}
+						{__('Both can be combined. A path start/end marker is not added when a marker already exists at the exact same position.', 'mappps')}
+					</li>
+				</ul>
+				<p>{__('Example: a 500 m red circle and a marker.', 'mappps')}</p>
+				<pre className="settings-page__code">
+					<code>
+						{
+							'{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"radius":500,"color":"#e63946"},"geometry":{"type":"Point","coordinates":[2.3522,48.8566]}},{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[2.2945,48.8584]}}]}'
+						}
+					</code>
+				</pre>
 
 				<h3 id="displaying-the-map">{__('Displaying the Map', 'mappps')}</h3>
 				<p>{__('To display the map on your site, you can use the provided Gutenberg block.', 'mappps')}</p>
@@ -155,7 +213,14 @@ export default function SettingsPage() {
 					<br />
 					{__('It is also possible to add a new field for the marker picture, name it "mappps_marker".', 'mappps')}
 					<br />
+					{__('For shapes and paths, add a "Textarea" field named "mappps_geojson" and set its "New Lines" setting to "No Formatting".', 'mappps')}
+					<br />
 					{__('In the "Settings" below, go to the "Group Settings" tab and check "Show in REST API".', 'mappps')}
+				</p>
+
+				<h4>{__('Can I display polygons, circles, paths or multiple markers for a post?', 'mappps')}</h4>
+				<p>
+					{__('Yes, with the "mappps_geojson" custom field.', 'mappps')} <a href="#shapes-and-paths">{__('See "Shapes, paths and multiple markers (GeoJSON)".', 'mappps')}</a>
 				</p>
 
 				<h4>{__('Can I customize the markers on the map?', 'mappps')}</h4>

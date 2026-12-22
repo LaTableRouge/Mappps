@@ -5,5 +5,10 @@ parameters:
     level: 5
     bootstrapFiles:
         - phpstan-bootstrap.php
+    # Discover plugin symbols even when lint-staged only analyses the staged files
+    scanFiles:
+        - ../mappps.php
+    scanDirectories:
+        - ../includes
     excludePaths:
         - ../vendor/*

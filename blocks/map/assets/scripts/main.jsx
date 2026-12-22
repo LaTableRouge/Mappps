@@ -60,6 +60,7 @@ export default function Main({ attributes, blockId, inEditor = false, queriedPos
 	return (
 		<div ref={handleResize}>
 			<Map
+				blockId={blockId}
 				boundsPadding={attributes.selectedBoundsPadding}
 				canZoomToMarker={attributes.canZoomToMarker}
 				cluster={attributes.isClustered}

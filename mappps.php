@@ -64,7 +64,9 @@ require_once MPPPS_PATH . 'includes/links.php';
 * Enqueue react blocks
 */
 require_once MPPPS_PATH . 'includes/tile-layers.php';
+require_once MPPPS_PATH . 'includes/geojson.php';
 require_once MPPPS_PATH . 'includes/custom-fields/register-post-meta.php';
 require_once MPPPS_PATH . 'includes/blocks/categories-register.php';
 require_once MPPPS_PATH . 'includes/blocks/render-helpers.php';
+require_once MPPPS_PATH . 'includes/blocks/elevation.php';
 require_once MPPPS_PATH . 'includes/blocks/blocks-register.php';

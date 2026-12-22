@@ -13,6 +13,7 @@ function ChangeView({
 	markers,
 	markerSearch,
 	maxMarkerZoom,
+	posts = [],
 	refCluster = null,
 	refMarkerGeolocation,
 	refMarkerSearch,
@@ -43,14 +44,33 @@ function ChangeView({
 		}
 	}
 
-	const addBoundsOffset = (mapElement) => {
-		const zoomLevel = canZoomToMarker ? maxMarkerZoom : map.getZoom()
-
+	// Fit the given bounds while keeping room for the post details panel
+	const fitBoundsWithOffset = (targetBounds, zoomLevel) => {
 		if (isMobileView) {
-			map.fitBounds([mapElement.getLatLng()], { paddingBottomRight: [0, markerOffset / 2], maxZoom: zoomLevel })
+			map.fitBounds(targetBounds, { paddingBottomRight: [0, markerOffset / 2], maxZoom: zoomLevel })
 		} else {
-			map.fitBounds([mapElement.getLatLng()], { paddingTopLeft: [markerOffset, 0], maxZoom: zoomLevel })
+			map.fitBounds(targetBounds, { paddingTopLeft: [markerOffset, 0], maxZoom: zoomLevel })
 		}
+	}
+
+	const addBoundsOffset = (mapElement) => {
+		fitBoundsWithOffset([mapElement.getLatLng()], canZoomToMarker ? maxMarkerZoom : map.getZoom())
+	}
+
+	// Bounds of every legacy marker and GeoJSON shape
+	const computeBounds = () => {
+		const allBounds = latLngBounds([])
+		markers.forEach((marker) => {
+			if (marker != null) {
+				allBounds.extend([marker.props.position])
+			}
+		})
+		posts.forEach((post) => {
+			if (post.meta?.geojsonBounds?.isValid()) {
+				allBounds.extend(post.meta.geojsonBounds)
+			}
+		})
+		return allBounds
 	}
 
 	async function openPopup(marker) {
@@ -87,32 +107,15 @@ function ChangeView({
 		})
 	}
 
-	const [bounds, setBounds] = useState(() => {
-		const markerBounds = latLngBounds([])
-		if (markers.length) {
-			markers.forEach((marker) => {
-				if (marker != null) {
-					markerBounds.extend([marker.props.position])
-				}
-			})
-		}
-		return markerBounds
-	})
+	const [bounds, setBounds] = useState(computeBounds)
 
 	useEffect(() => {
 		map.invalidateSize()
 	}, [map])
 
-	const markerBounds = latLngBounds([])
-
 	useEffect(() => {
-		if (markers.length) {
-			markers.forEach((marker) => {
-				if (marker != null) {
-					markerBounds.extend([marker.props.position])
-				}
-			})
-			setBounds(markerBounds)
+		if (posts.length) {
+			setBounds(computeBounds())
 		}
 	}, [markers])
 
@@ -133,18 +136,23 @@ function ChangeView({
 	}, [markerSearch])
 
 	useEffect(() => {
-		if (refsMarker.current && refsMarker.current.length && Object.keys(selectedPost).length) {
-			let selectedMarker = refsMarker.current.find((markerRef) => {
+		if (Object.keys(selectedPost).length) {
+			const selectedMarker = refsMarker.current?.find((markerRef) => {
 				return markerRef.current && markerRef.current.options.data.id === selectedPost.id
 			})
 			if (selectedMarker) {
-				selectedMarker = selectedMarker.current
-
-				addBoundsOffset(selectedMarker)
+				addBoundsOffset(selectedMarker.current)
 
 				zoomOntoMarker()
+				return
 			}
-		} else {
+
+			// Post displayed only through its GeoJSON shapes: fit onto them
+			const shapeBounds = posts.find((post) => post.id === selectedPost.id)?.meta?.geojsonBounds
+			if (shapeBounds?.isValid()) {
+				fitBoundsWithOffset(shapeBounds, maxMarkerZoom)
+			}
+		} else if (bounds.isValid()) {
 			map.fitBounds(bounds, { padding: [boundsPadding, boundsPadding] })
 		}
 	}, [selectedPost])

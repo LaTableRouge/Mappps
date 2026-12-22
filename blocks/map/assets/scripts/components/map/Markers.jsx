@@ -3,6 +3,35 @@ import { Marker } from 'react-leaflet'
 import Icon from './Icon'
 import IconCustom from './IconCustom'
 
+const parseMarkerPicture = (value) => {
+	if (!value) return null
+	if (typeof value === 'object') return value
+
+	try {
+		return JSON.parse(value)
+	} catch (error) {
+		console.error('Error parsing marker picture:', error)
+		return null
+	}
+}
+
+/**
+ * Build the marker icon of a post (individual picture > global picture > default icon).
+ */
+export const getMarkerIcon = ({ customMarkerIcon, haveShadow, isSelected, post, size, useIndividualMarkerPictures = false }) => {
+	const markerPicture = parseMarkerPicture(post.meta?.mappps_marker)
+
+	if (useIndividualMarkerPictures && markerPicture) {
+		return IconCustom({ picture: markerPicture, haveShadow, markerSize: size, isSelected })
+	}
+
+	if (Object.keys(customMarkerIcon).length) {
+		return IconCustom({ picture: customMarkerIcon, haveShadow, markerSize: size, isSelected })
+	}
+
+	return Icon('', haveShadow, size, false, isSelected)
+}
+
 export default function Markers({ customMarkerIcon, haveShadow, markerRefs, posts, selectedPost, setSelectedPost, size, useIndividualMarkerPictures = false }) {
 	const handleMarkerClick = (post, isSelected) => {
 		if (!isSelected) {
@@ -12,38 +41,11 @@ export default function Markers({ customMarkerIcon, haveShadow, markerRefs, post
 
 	return posts.map((post, index) => {
 		const { id, meta } = post
+
+		// Posts displayed only through their GeoJSON shapes have no legacy marker
+		if (!meta?.lat || !meta?.lng) return null
+
 		const isSelected = selectedPost.id === id
-		const position = [meta.lat, meta.lng]
-
-		let markerPicture = post.meta?.mappps_marker || null
-		try {
-			markerPicture = JSON.parse(markerPicture)
-		} catch (error) {
-			console.error('Error parsing marker picture:', error)
-			markerPicture = null
-		}
-
-		let iconComponent
-		if (useIndividualMarkerPictures && markerPicture) {
-			// Use individual marker picture
-			iconComponent = IconCustom({
-				picture: markerPicture,
-				haveShadow,
-				markerSize: size,
-				isSelected
-			})
-		} else if (Object.keys(customMarkerIcon).length) {
-			// Use global marker icon
-			iconComponent = IconCustom({
-				picture: customMarkerIcon,
-				haveShadow,
-				markerSize: size,
-				isSelected
-			})
-		} else {
-			// Use default icon
-			iconComponent = Icon('', haveShadow, size, false, isSelected)
-		}
 
 		return (
 			<Marker
@@ -53,8 +55,8 @@ export default function Markers({ customMarkerIcon, haveShadow, markerRefs, post
 				eventHandlers={{
 					click: () => handleMarkerClick(post, isSelected)
 				}}
-				icon={iconComponent}
-				position={position}
+				icon={getMarkerIcon({ customMarkerIcon, haveShadow, isSelected, post, size, useIndividualMarkerPictures })}
+				position={[meta.lat, meta.lng]}
 			/>
 		)
 	})

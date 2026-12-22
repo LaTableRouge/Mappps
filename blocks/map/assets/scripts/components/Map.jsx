@@ -8,11 +8,13 @@ import { createRef, useMemo, useRef, useState } from '@wordpress/element'
 import { MapContainer } from 'react-leaflet'
 
 import ChangeView from '../utils/ChangeView'
+import ElevationHover from './map/ElevationHover'
 import MapControls from './map/MapControls'
 import MarkerCluster from './map/MarkerCluster'
 import MarkerGeolocation from './map/MarkerGeolocation'
 import Markers from './map/Markers'
 import MarkerSearch from './map/MarkerSearch'
+import Shapes from './map/Shapes'
 import Tiles from './map/Tiles'
 
 const MAP_DEFAULTS = {
@@ -23,6 +25,7 @@ const MAP_DEFAULTS = {
 }
 
 export default function Map({
+	blockId,
 	boundsPadding,
 	canZoomToMarker,
 	cluster,
@@ -74,6 +77,16 @@ export default function Map({
 			: markers
 	}, [cluster, clusterSize, markers])
 
+	const shapes = Shapes({
+		posts,
+		size: markerSize,
+		selectedPost,
+		setSelectedPost,
+		haveShadow: markerShadow,
+		customMarkerIcon,
+		useIndividualMarkerPictures
+	})
+
 	const refMarkerGeolocation = useRef(null)
 	const [geolocationCoordinates, setGeolocationCoordinates] = useState({})
 	const markerGeolocationMemo = useMemo(() => {
@@ -120,6 +133,8 @@ export default function Map({
 				setSelectedSearchResult={setSelectedSearchResult}
 			/>
 
+			{shapes}
+			<ElevationHover blockId={blockId} />
 			{markerGroup}
 			{markerGeolocationMemo}
 			{markerSearchMemo}

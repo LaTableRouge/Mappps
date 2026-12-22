@@ -63,6 +63,14 @@ while ($query->have_posts()) {
         }
     }
 
+    // Fallback to the GeoJSON shapes: first Point, otherwise start of the first path
+    if (empty($lat) || empty($lng)) {
+        $geojson_point = Mappps\GeoJson\get_itinerary_point($post_id);
+        if ($geojson_point !== null) {
+            [$lat, $lng] = $geojson_point;
+        }
+    }
+
     $block_content = Mappps\Blocks\render_post_inner_blocks($block, $post_id, (string) get_post_type());
 
     // Wrap the render inner blocks in a `article` element with the appropriate post classes.
@@ -96,7 +104,7 @@ while ($query->have_posts()) {
         </a>';
     }
 
-    if ($showViewItinerary) {
+    if ($showViewItinerary && !empty($lat) && !empty($lng)) {
         $cta_header .= '
         <a
             class="custom-button custom-button__only-icon cta-wrapper__map"

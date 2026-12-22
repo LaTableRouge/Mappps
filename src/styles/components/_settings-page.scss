@@ -14,6 +14,15 @@
     content: ' ↗';
   }
 
+  .settings-page__code {
+    overflow-x: auto;
+    padding: 10px;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
   .settings-page__header,
   .settings-page__layers,
   .settings-page__main {

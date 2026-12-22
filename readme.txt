@@ -3,7 +3,7 @@ Contributors: latablerouge, bobbymcbobbyface
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.7.8
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Repository: https://github.com/LaTableRouge/Mappps
@@ -32,6 +32,8 @@ Mappps includes both a simple map block and an advanced composable block, with s
 - **Localization Support**: Fully supports localization to cater to a global audience.
 - **Full site editing**: You can edit the posts render directly inside the block.
 - **Advanced Custom Fields compatibility**: You can use ACF/SCF fields instead of native custom fields if needed.
+- **Shapes, Paths and Multiple Markers**: Paste GeoJSON in the "mappps_geojson" custom field to display polygons, circles, paths (e.g. hiking trails) and several markers per post, with optional colors and line styles.
+- **Elevation Profile**: Paths with elevation data can display their distance, elevation gain/loss and an interactive elevation chart, synced with the map.
 
 ## Two Block Options
 
@@ -56,6 +58,10 @@ We leverage several high-quality libraries and third-party service providers to 
 - **[React leaflet markercluster](https://www.npmjs.com/package/@changey/react-leaflet-markercluster)**: A powerful plugin for clustering markers on a Leaflet map when using React Leaflet, boosting map performance and enhancing user experience with clustered markers.
 
 == Frequently Asked Questions ==
+
+= Can I display trails, polygons or circles? =
+
+Yes. Add a "mappps_geojson" custom field (or an ACF/SCF "Textarea" field with "New Lines" set to "No Formatting") and paste GeoJSON data in it. GPX/KML files can be converted on geojson.io, and GeoJSON exports from hiking apps can be pasted as-is. Points are displayed as markers (or circles with a "radius" property in meters), LineStrings as paths and Polygons as areas. A marker is added automatically at the start and end of each path. See the plugin settings page for details.
 
 = Advanced Custom Field (ACF/SCF) compatibility =
 In order to make the plugin work with ACF (or SCF), you'll need to create new fields for your desired post types.
@@ -117,7 +123,17 @@ Depending on which library is called first, the other takes priority and the fir
 
 == Changelog ==
 
-= Unreleased =
+= 1.9.0 =
+* Released: December 22, 2026
+* New built-in map layers: "CyclOSM" and "Plan IGN v2 (France)", well suited for trails.
+* New "mappps_geojson" custom field (native or ACF/SCF): display polygons, circles, paths and multiple markers per post from GeoJSON data. Invalid data is rejected on save. The "lat"/"lng" fields keep working and can be combined with it.
+* Automatic markers at the start and end of each path (a single one when both are at the same position).
+* New "Elevation Profile" block (inside "Post Details" or "Post Template"): distance, elevation gain/loss, min/max altitude and an elevation chart; hovering the chart shows the position on the map.
+* Fix: the marker picture field was lost in the editor when ACF/SCF coordinates were used.
+* Security: marker picture URL and alternative text are now escaped.
+
+= 1.8.0 =
+* Released: December 22, 2026
 * WordPress 7.2 compatibility (iframed editor fixes, post meta revisions).
 * New "Map layers" settings: add, edit and delete map tile layers (API keys supported in tile URLs).
 * Removed the CartoDB layers (an API key is now required). Maps using them now show the first available layer.

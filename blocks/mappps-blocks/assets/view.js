@@ -5,6 +5,7 @@ import 'leaflet-gesture-handling/dist/leaflet-gesture-handling.css'
 import '../../../src/helpers/scripts/leaflet.markercluster/dist/MarkerCluster.css'
 import './styles/view.scss'
 
+import { normalizeRecord } from '../../../src/helpers/scripts/normalize-record'
 import Filters from './scripts/components/view/filters'
 import FiltersToggle from './scripts/components/view/filters-toggle'
 import Loader from './scripts/components/view/loader'
@@ -54,33 +55,8 @@ window.addEventListener('DOMContentLoaded', () => {
 					response = await response.json()
 
 					if (response.length) {
-						// Put ACF/SCF coordinates fields and mappps_lat/mappps_lng meta fields in the corresponding meta fields
-						const records = response.map((record) => {
-							// Ensure meta object exists
-							if (!record.meta) {
-								record.meta = {}
-							}
-
-							// Use mappps_lat/mappps_lng meta fields if lat/lng are not available
-							if ((!record.meta.lat || !record.meta.lng) && record.meta.mappps_lat && record.meta.mappps_lng) {
-								record.meta.lat = Number(record.meta.mappps_lat)
-								record.meta.lng = Number(record.meta.mappps_lng)
-							}
-
-							// Handle ACF/SCF coordinates fields
-							if ('acf' in record) {
-								if (record.acf?.mappps_lat && record.acf?.mappps_lng) {
-									record.meta.lat = Number(record.acf.mappps_lat)
-									record.meta.lng = Number(record.acf.mappps_lng)
-								}
-
-                if (record.acf?.mappps_marker) {
-                  record.meta.mappps_marker = record.acf.mappps_marker
-                }
-							}
-
-							return record
-						})
+						// Resolve coordinates, marker picture and GeoJSON shapes (meta / ACF / SCF)
+						const records = response.map(normalizeRecord)
 
 						const resizeObserver = new ResizeObserver(() => {
 							parentBlock.style.setProperty('--wrapper-height', `${parentBlock.clientHeight}px`)

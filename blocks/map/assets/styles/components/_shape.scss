@@ -1,0 +1,24 @@
+// GeoJSON shapes (polygons, circles, lines): default to the marker colors when no color is set in the GeoJSON properties
+.mappps-shape {
+  --path-color: var(--color-marker);
+
+  &--active {
+    --path-color: var(--color-marker-active);
+  }
+
+  &--default-stroke {
+    stroke: var(--path-color, #38f);
+  }
+
+  &--default-fill {
+    fill: var(--path-color, #38f);
+  }
+}
+
+// Position hovered on an elevation profile
+.elevation-hover {
+  stroke: var(--color-white, #fff);
+  stroke-width: 2;
+  fill: var(--color-marker-active, #38f);
+  fill-opacity: 1;
+}
