@@ -5,8 +5,9 @@ import 'leaflet-gesture-handling/dist/leaflet-gesture-handling.css'
 import '../../../../../src/helpers/scripts/leaflet.markercluster/dist/MarkerCluster.css'
 
 import { useMemo, useRef, useState } from '@wordpress/element'
-import { LayersControl, MapContainer, TileLayer } from 'react-leaflet'
+import { MapContainer } from 'react-leaflet'
 
+import TileLayers from '../../../../../src/helpers/scripts/TileLayers'
 import ChangeView from '../utils/ChangeView'
 import MapControls from './map/MapControls'
 import MarkerCluster from './map/MarkerCluster'
@@ -24,7 +25,6 @@ const Map = ({
 	isGeolocated,
 	isMobileView,
 	limitedSearch,
-	mapTiles,
 	markerOffset,
 	markerRefs,
 	markerShadow,
@@ -88,17 +88,7 @@ const Map = ({
 					selectedPost={selectedPost}
 				/>
 
-				{!inEditor && <TileLayer attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors' className="mapTiles" url={selectedTiles} />}
-
-				{inEditor && (
-					<LayersControl position="topright">
-						{mapTiles.map(({ label, value }, index) => (
-							<LayersControl.Overlay key={index} checked={selectedTiles === value} name={label}>
-								<TileLayer attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors' className="mapTiles" url={value} />
-							</LayersControl.Overlay>
-						))}
-					</LayersControl>
-				)}
+				<TileLayers inEditor={inEditor} selectedMapTiles={selectedTiles} />
 
 				<MapControls
 					geolocationCoordinates={geolocationCoordinates}

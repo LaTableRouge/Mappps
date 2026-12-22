@@ -1,9 +1,9 @@
 === Mappps ===
 Contributors: latablerouge, bobbymcbobbyface
-Requires at least: 6.2
-Tested up to: 7.1
+Requires at least: 6.6
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.7.8
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Repository: https://github.com/LaTableRouge/Mappps
@@ -116,6 +116,13 @@ Depending on which library is called first, the other takes priority and the fir
 * This version fix RTL styles, please upgrade immediately.
 
 == Changelog ==
+
+= 1.8.0 =
+* WordPress 7.2 compatibility (iframed editor fixes, post meta revisions).
+* New "Map layers" settings: add, edit and delete map tile layers (API keys supported in tile URLs).
+* Removed the CartoDB layers (an API key is now required). Maps using them now show the first available layer.
+* Removed "OSM Mapnik" (same layer as "OSM").
+* Correct attribution for each tile provider.
 
 = 1.7.8 =
 * Released: August 13, 2026

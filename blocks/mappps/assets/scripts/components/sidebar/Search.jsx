@@ -9,16 +9,16 @@ export default function Search({ limitedSearch, setMobileIsMapDisplayed, setSear
 
 	// Close search results on click outside
 	const mobileMenuRef = useRef()
-	const closeOpenMenus = useCallback(
-		(e) => {
-			if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
-				setShowResults(false)
-			}
-		},
-		[showResults]
-	)
+	const closeOpenMenus = useCallback((e) => {
+		if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
+			setShowResults(false)
+		}
+	}, [])
 	useEffect(() => {
-		document.addEventListener('mousedown', closeOpenMenus)
+		// Use the element's own document: in the iframed editor, the block lives in the canvas iframe
+		const ownerDocument = mobileMenuRef.current?.ownerDocument ?? document
+		ownerDocument.addEventListener('mousedown', closeOpenMenus)
+		return () => ownerDocument.removeEventListener('mousedown', closeOpenMenus)
 	}, [closeOpenMenus])
 
 	const provider = new OpenStreetMapProvider()

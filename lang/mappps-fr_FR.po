@@ -4,83 +4,83 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mappps 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/Mappps\n"
-"POT-Creation-Date: 2026-04-29T12:40:02+02:00\n"
-"PO-Revision-Date: 2026-04-29 12:40+0200\n"
+"POT-Creation-Date: 2026-12-19T09:40:05+01:00\n"
+"PO-Revision-Date: 2026-12-19 09:41+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 "X-Domain: mappps\n"
 
 #. Plugin Name of the plugin
-#: mappps.php includes/register-page.php:35 build/index.js:1
+#: mappps.php:10 includes/register-page.php:34 build/index.js:1
 msgid "Mappps"
 msgstr "Mappps"
 
 #. Plugin URI of the plugin
-#: mappps.php
+#: mappps.php:11
 msgid "https://github.com/LaTableRouge/Mappps"
 msgstr "https://github.com/LaTableRouge/Mappps"
 
 #. Description of the plugin
-#: mappps.php
+#: mappps.php:12
 msgid "A plugin that displays maps"
 msgstr "Une extension pour afficher des cartes"
 
 #. Author of the plugin
-#: mappps.php
+#: mappps.php:14
 msgid "latablerouge"
 msgstr "latablerouge"
 
 #. Author URI of the plugin
-#: mappps.php
+#: mappps.php:15
 msgid "https://mlnop.fr/"
 msgstr "https://mlnop.fr/"
 
-#: blocks/post-details/render.php:92 blocks/post-details/render.php:94
-#: blocks/post-details/render.php:96 build/blocks/post-details/render.php:92
-#: build/blocks/post-details/render.php:94
-#: build/blocks/post-details/render.php:96
+#: blocks/post-details/render.php:74 blocks/post-details/render.php:76
+#: blocks/post-details/render.php:78 build/blocks/post-details/render.php:74
+#: build/blocks/post-details/render.php:76
+#: build/blocks/post-details/render.php:78
 #: build/blocks/mappps/assets/index.js:1 build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "Expand"
 msgstr "Déplier"
 
-#: blocks/post-details/render.php:95 build/blocks/post-details/render.php:95
+#: blocks/post-details/render.php:77 build/blocks/post-details/render.php:77
 #: build/blocks/mappps/assets/index.js:1 build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "Shrink"
 msgstr "Réduire"
 
-#: blocks/post-details/render.php:101 build/blocks/post-details/render.php:101
+#: blocks/post-details/render.php:83 build/blocks/post-details/render.php:83
 #: build/blocks/mappps/assets/index.js:1 build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "Expand/Shrink"
 msgstr "Déplier/Réduire"
 
-#: blocks/post-details/render.php:110 blocks/post-details/render.php:113
-#: build/blocks/post-details/render.php:110
-#: build/blocks/post-details/render.php:113
+#: blocks/post-details/render.php:92 blocks/post-details/render.php:95
+#: build/blocks/post-details/render.php:92
+#: build/blocks/post-details/render.php:95
 #: build/blocks/mappps/assets/index.js:1 build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "Open in new tab"
 msgstr "Ouvrir dans un nouvel onglet"
 
-#: blocks/post-details/render.php:124 blocks/post-details/render.php:127
-#: build/blocks/post-details/render.php:124
-#: build/blocks/post-details/render.php:127
+#: blocks/post-details/render.php:106 blocks/post-details/render.php:109
+#: build/blocks/post-details/render.php:106
+#: build/blocks/post-details/render.php:109
 #: build/blocks/mappps/assets/index.js:1 build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "View itinerary"
 msgstr "Voir l'itinéraire"
 
-#: blocks/post-details/render.php:133 blocks/post-details/render.php:135
-#: blocks/post-details/render.php:138 build/blocks/post-details/render.php:133
-#: build/blocks/post-details/render.php:135
-#: build/blocks/post-details/render.php:138
+#: blocks/post-details/render.php:115 blocks/post-details/render.php:117
+#: blocks/post-details/render.php:120 build/blocks/post-details/render.php:115
+#: build/blocks/post-details/render.php:117
+#: build/blocks/post-details/render.php:120
 #: build/blocks/mappps/assets/index.js:1 build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "Close preview"
@@ -90,7 +90,7 @@ msgstr "Fermer la prévisualisation"
 msgid "Mappps - Blocks"
 msgstr "Mappps - Blocs"
 
-#: includes/custom-fields/image.php:27
+#: includes/custom-fields/register-post-meta.php:45
 msgid "Mappps custom image field for posts/pages"
 msgstr "Champ d'image personnalisé Mappps pour les articles/pages"
 
@@ -112,13 +112,30 @@ msgstr ""
 msgid "Changelog"
 msgstr "Journal des modifications"
 
-#: includes/register-page.php:34
+#: includes/register-page.php:33 includes/register-page.php:44
 msgid "Setup"
 msgstr "Configuration"
 
-#: includes/register-page.php:53
+#: includes/register-page.php:45
+msgid "Getting started"
+msgstr "Prise en main"
+
+#: includes/register-page.php:53 includes/register-page.php:54 build/index.js:1
+#: build/index.js:4 build/index.js:5
+msgid "Map layers"
+msgstr "Couches de carte"
+
+#: includes/register-page.php:71
 msgid "Loading…"
 msgstr "Chargement…"
+
+#: includes/tile-layers.php:63
+msgid "World Imagery"
+msgstr "Imagerie satellite"
+
+#: includes/tile-layers.php:70
+msgid "Open Topo Map"
+msgstr "Open Topo Map"
 
 #: build/blocks/filters-toggle/assets/index.js:1
 #: build/blocks/filters/assets/index.js:1
@@ -160,6 +177,7 @@ msgstr "Réglages des données"
 #: build/blocks/filters/assets/index.js:1
 #: build/blocks/mappps-blocks/assets/view.js:1
 #: build/blocks/mappps/assets/index.js:1 build/blocks/mappps/assets/view.js:1
+#: build/index.js:4
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -218,6 +236,15 @@ msgstr "Le niveau de zoom maximal autorisé sur la carte"
 #: build/blocks/map/assets/index.js:1 build/blocks/mappps/assets/index.js:1
 msgid "Maximum zoom"
 msgstr "Zoom maximal"
+
+#: build/blocks/map/assets/index.js:1 build/blocks/mappps/assets/index.js:1
+msgid "Custom URL (legacy)"
+msgstr "URL personnalisée (ancienne version)"
+
+#: build/blocks/map/assets/index.js:1 build/blocks/mappps/assets/index.js:1
+#: build/index.js:5
+msgid "Manage map layers"
+msgstr "Gérer les couches de carte"
 
 #: build/blocks/map/assets/index.js:1 build/blocks/mappps/assets/index.js:1
 msgid "Map tiles"
@@ -759,11 +786,182 @@ msgstr ""
 msgid "Leave a review"
 msgstr "Laisser un avis"
 
-#: build/index.js:1
+#. translators: <pizza /> is replaced by a pizza emoji.
+#: build/index.js:2
+msgid "Made with <pizza /> by LaTableRouge"
+msgstr "Fait avec <pizza /> par LaTableRouge"
+
+#: build/index.js:2
+msgid "Visit the developer website"
+msgstr "Visitez le site Web du développeur"
+
+#: build/index.js:2
+msgid "My website"
+msgstr "Mon site web"
+
+#: build/index.js:2
+msgid "Review the code on Github"
+msgstr "Consultez le code sur Github"
+
+#: build/index.js:2
+msgid "Code repository"
+msgstr "Référentiel de code"
+
+#: build/index.js:2
+msgid ""
+"The URL must start with http:// or https:// and contain no spaces or quotes."
+msgstr ""
+"L'URL doit commencer par http:// ou https:// et ne contenir ni espaces ni "
+"guillemets."
+
+#. translators: %s: missing placeholders, e.g. "{z}, {x}"
+#: build/index.js:4
+msgid "The URL must contain %s."
+msgstr "L'URL doit contenir %s."
+
+#: build/index.js:4
+msgid "At least one map layer is required."
+msgstr "Au moins une couche de carte est requise."
+
+#: build/index.js:4
+msgid "The label is required."
+msgstr "Le libellé est obligatoire."
+
+#: build/index.js:4
+msgid "The map layers settings are not available in the REST API."
+msgstr ""
+"Les réglages des couches de carte ne sont pas disponibles dans l'API REST."
+
+#: build/index.js:4
+msgid "The map layers could not be loaded."
+msgstr "Les couches de carte n'ont pas pu être chargées."
+
+#: build/index.js:4
+msgid "Map layers saved."
+msgstr "Couches de carte enregistrées."
+
+#: build/index.js:4
+msgid "The map layers could not be saved."
+msgstr "Les couches de carte n'ont pas pu être enregistrées."
+
+#: build/index.js:4
+msgid ""
+"Some providers now require an API key: edit the layer and paste the tile URL "
+"including your key. CARTO layers were removed for this reason; add them back "
+"with your key if needed. Layers listed here are available in the \"Map "
+"tiles\" setting of the Mappps blocks. Maps using a deleted layer show the "
+"first available one."
+msgstr ""
+"Certains fournisseurs exigent désormais une clé API : modifiez la couche et "
+"collez l'URL des tuiles incluant votre clé. Les couches CARTO ont été "
+"retirées pour cette raison ; ajoutez-les à nouveau avec votre clé si besoin. "
+"Les couches listées ici sont disponibles dans le réglage « Style des "
+"carreaux de la carte » des blocs Mappps. Les cartes utilisant une couche "
+"supprimée affichent la première couche disponible."
+
+#: build/index.js:4
+msgid ""
+"API keys used in tile URLs are visible to visitors: restrict them to your "
+"domain in the provider dashboard."
+msgstr ""
+"Les clés API utilisées dans les URL des tuiles sont visibles par les "
+"visiteurs : limitez-les à votre domaine dans le tableau de bord du "
+"fournisseur."
+
+#: build/index.js:4 build/index.js:5
+msgid "Label"
+msgstr "Libellé"
+
+#: build/index.js:4 build/index.js:5
+msgid "Tile URL"
+msgstr "URL des tuiles"
+
+#: build/index.js:4 build/index.js:5
+msgid "Max zoom"
+msgstr "Zoom maximum"
+
+#: build/index.js:4
+msgid "Actions"
+msgstr "Actions"
+
+#: build/index.js:4
+msgid "Edited"
+msgstr "Modifiée"
+
+#: build/index.js:4
+msgid "Deleted"
+msgstr "Supprimée"
+
+#: build/index.js:4
+msgid "Restore"
+msgstr "Restaurer"
+
+#: build/index.js:4
+msgid "Edit"
+msgstr "Modifier"
+
+#: build/index.js:4
+msgid "Delete"
+msgstr "Supprimer"
+
+#. translators: %s: layer label
+#: build/index.js:5
+msgid "Edit \"%s\""
+msgstr "Modifier « %s »"
+
+#: build/index.js:5
+msgid "Add a layer"
+msgstr "Ajouter une couche"
+
+#: build/index.js:5
+msgid ""
+"Tile URL template, e.g. https://tiles.example.com/{z}/{x}/{y}.png?"
+"api_key=YOUR_KEY. Supports {s} and {r}."
+msgstr ""
+"Modèle d'URL des tuiles, par ex. https://tiles.example.com/{z}/{x}/{y}.png?"
+"api_key=VOTRE_CLE. Prend en charge {s} et {r}."
+
+#: build/index.js:5
+msgid "Credits required by the provider. Links are allowed."
+msgstr "Crédits exigés par le fournisseur. Les liens sont autorisés."
+
+#: build/index.js:5
+msgid "Attribution"
+msgstr "Attribution"
+
+#: build/index.js:5
+msgid "Tile preview"
+msgstr "Aperçu de la tuile"
+
+#: build/index.js:5
+msgid "The tile could not be loaded: check the URL and the API key."
+msgstr "La tuile n'a pas pu être chargée : vérifiez l'URL et la clé API."
+
+#: build/index.js:5
+msgid "Update layer"
+msgstr "Mettre à jour la couche"
+
+#: build/index.js:5
+msgid "Add layer"
+msgstr "Ajouter la couche"
+
+#: build/index.js:5
+msgid "Cancel"
+msgstr "Annuler"
+
+#: build/index.js:5
+msgid "Save map layers"
+msgstr "Enregistrer les couches de carte"
+
+#: build/index.js:5
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+#: build/index.js:5
 msgid "Getting Started with the Mappps Plugin"
 msgstr "Premiers pas avec l'extension Mappps"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "Welcome to the comprehensive guide on how to get started with our Mappps "
 "Plugin. This plugin allows you to display maps with markers based on the "
@@ -775,31 +973,31 @@ msgstr ""
 "et longitudes fournies dans vos publications. Suivez les étapes ci-dessous "
 "pour configurer le plugin et apprendre à l'utiliser."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Table of Contents"
 msgstr "Table des matières"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Creating Posts with Location Data"
 msgstr "Créer des publications avec des données géographiques"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Displaying the Map"
 msgstr "Afficher la carte"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Individual Marker Pictures"
 msgstr "Images individuelles des marqueurs"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Troubleshooting"
 msgstr "Dépannage"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Q&A"
 msgstr "FAQ"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "To display markers on the map, you need to add latitude and longitude custom "
 "fields to your posts. Follow these steps:"
@@ -808,33 +1006,33 @@ msgstr ""
 "personnalisés de latitude et de longitude à vos publications. Voici comment "
 "procéder :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Add a New Post:"
 msgstr "Ajouter un nouvel article :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Go to \"Posts\" > \"Add New\"."
 msgstr "Rendez vous dans \"Articles\" > \" Ajouter un nouvel article\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Enter Post Details:"
 msgstr "Saisissez les informations de la publication :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Fill in the title, excerpt, category, tags and picture."
 msgstr ""
 "Complétez le titre, l'extrait, la/les catégorie(s), les étiquettes et "
 "l'image à la une."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Add Custom Fields:"
 msgstr "Ajouter un champ personnalisé :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Scroll down to the \"Custom Fields\" section."
 msgstr "Faites défiler la page jusqu'à la section \"Champs personnalisés\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "If the \"Custom Fields\" section is not visible, enable it by clicking on "
 "\"Screen Options\" at the top right of the screen (the three dots) and go to "
@@ -844,11 +1042,11 @@ msgstr ""
 "cliquant sur \"Options\" en haut à droite de l'écran (les trois points), "
 "puis allez dans \"Préférences\" et cochez \"Champs personnalisés\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Click on \"Add Custom Field\"."
 msgstr "Cliquez sur \"Ajouter un champ personnalisé\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "In the \"Name\" field, enter or select \"lat\" or \"mappps_lat\" and in the "
 "\"Value\" field, enter the latitude coordinate."
@@ -856,26 +1054,26 @@ msgstr ""
 "Dans le champ \"Nom\", ajoutez ou sélectionnez \"lat\" ou \"mappps_lat\" "
 "puis ajoutez la coordonnée de latitude."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Repeat the above step for the \"lng\" or \"mappps_lng\" field."
 msgstr "Répétez l'étape ci-dessus pour le champ \"lng\" ou \"mappps_lng\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Publish the Post:"
 msgstr "Publiez l'article :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Once all details are filled in, click on \"Publish\"."
 msgstr "Une fois toutes les informations remplis, cliquez sur \"Publier\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "To display the map on your site, you can use the provided Gutenberg block."
 msgstr ""
 "Pour afficher la carte sur votre site, vous pouvez utiliser le bloc "
 "Gutenberg fourni."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "For the \"Mappps (blocks)\" block, you can set individual marker pictures "
 "for each post. This feature allows each marker to display a unique image "
@@ -886,7 +1084,7 @@ msgstr ""
 "marqueur d'afficher une image unique au lieu d'utiliser les paramètres "
 "globaux des marqueurs."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "In your post editor, scroll down to the \"Custom Fields\" section and add a "
 "new custom field."
@@ -894,33 +1092,33 @@ msgstr ""
 "Dans votre éditeur de publication, faites défiler vers le bas jusqu'à la "
 "section « Champs personnalisés » et ajoutez un nouveau champ personnalisé."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Set Field Name:"
 msgstr "Définir le nom du champ :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "Use \"mappps_marker\" as the field name (this is the exact name required)."
 msgstr ""
 "Utilisez « mappps_marker » comme nom de champ (il s'agit du nom exact "
 "requis)."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Set Field Value:"
 msgstr "Définir la valeur du champ :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "Select the image you want to use as the marker picture in the media library."
 msgstr ""
 "Sélectionnez l'image que vous souhaitez utiliser comme image de marqueur "
 "dans la bibliothèque multimédia."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Enable Individual Pictures:"
 msgstr "Activer les images individuelles :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "In the \"Mappps (blocks)\" block, select the \"Markers\" block and in the "
 "\"Marker settings\" section, toggle \"Individual marker pictures\" to enable "
@@ -930,23 +1128,23 @@ msgstr ""
 "la section « Paramètres des marqueurs », activez l'option « Images de "
 "marqueurs individuelles » pour activer cette fonctionnalité."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Using Gutenberg Block"
 msgstr "Utilisation du bloc Gutenberg"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Edit Page/Post:"
 msgstr "Modifier la publication :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Open the page or post where you want to add the map."
 msgstr "Sélectionnez la page ou l'article où vous souhaitez afficher la carte."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Add Block:"
 msgstr "Ajouter un bloc :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "Click the \"+\" icon to add a new block and search for \"Mappps\" or "
 "\"Mappps (blocks)\"."
@@ -954,34 +1152,45 @@ msgstr ""
 "Cliquez sur l'icône \"+\" pour ajouter un nouveau bloc et cherchez "
 "\"Mappps\" ou \"Mappps (blocs)\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Configure Block:"
 msgstr "Configurer le bloc :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Select the block and configure any additional settings if necessary."
 msgstr ""
 "Sélectionnez le bloc et configurez tout les réglages à votre convenance."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Publish/Update:"
 msgstr "Publier/Mettre à jour :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Save your changes."
 msgstr "Sauvegardez vos modifications."
 
-#: build/index.js:1
+#: build/index.js:5
+msgid ""
+"The tile layers available in the \"Map tiles\" setting of the blocks are "
+"managed on a dedicated page: edit a layer to add your API key, delete the "
+"ones you do not need, or add layers from any provider."
+msgstr ""
+"Les couches disponibles dans le réglage « Style des carreaux de la carte » "
+"des blocs sont gérées sur une page dédiée : modifiez une couche pour ajouter "
+"votre clé API, supprimez celles dont vous n'avez pas besoin ou ajoutez des "
+"couches de n'importe quel fournisseur."
+
+#: build/index.js:5
 msgid "If the map does not display correctly, consider the following:"
 msgstr ""
 "Si la carte ne s'affiche pas correctement, les points suivants peuvent peut-"
 "être poser problème :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Check Custom Fields:"
 msgstr "Vérifiez les champs personnalisés :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "Ensure that the latitude and longitude fields are correctly added to your "
 "posts."
@@ -989,33 +1198,33 @@ msgstr ""
 "Assurez-vous que les champs de latitude et de longitude sont correctement "
 "ajoutés à vos publications."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Block:"
 msgstr "Vérifiez le bloc :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Verify that the block is correctly added to your page or post."
 msgstr ""
 "Assurez vous que le bloc est bien ajouté correctement sur la publication "
 "souhaitée."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Multiple blocks:"
 msgstr "Blocs multiples :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
-"\"Mappps\" and \"Mappps (blocks)\" cannot cohexist on the same page. "
-"Consider choosing one or the other."
+"\"Mappps\" and \"Mappps (blocks)\" cannot coexist on the same page. Consider "
+"choosing one or the other."
 msgstr ""
 "\"Mappps\" et \"Mappps (version blocs)\" ne peuvent coexister sur la même "
 "page. Veuillez choisir l'un ou l'autre."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Advanced Custom Field (ACF/SCF) compatibility"
 msgstr "Compatibilité avec Advanced Custom Field (ACF/SCF)"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "In order to make the plugin work with ACF (or SCF), you'll need to create "
 "new fields for your desired post types."
@@ -1023,11 +1232,11 @@ msgstr ""
 "Afin de faire fonctionner le plugin avec ACF (ou SCF), vous devrez créer un "
 "nouveau champ pour les types de publications souhaitées."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Go to \"Field groups\" and add a new one:"
 msgstr "Allez dans \"Groupe de champs\" et créez-en un nouveau :"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "Then add a new \"Field\" with the type \"Text\" and use \"mappps_lat\" as "
 "field name."
@@ -1035,11 +1244,11 @@ msgstr ""
 "Puis ajoutez un nouveau \"Champ\" avec le type \"Texte\" et donnez lui le "
 "nom de champs \"mappps_lat\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Add another one and name it \"mappps_lng\"."
 msgstr "Ajoutez en un autre et nommez le \"mappps_lng\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "It is also possible to add a new field for the marker picture, name it "
 "\"mappps_marker\"."
@@ -1047,7 +1256,7 @@ msgstr ""
 "Il est également possible d'ajouter un nouveau champ pour l'image du "
 "marqueur, nommé « mappps_marker »."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "In the \"Settings\" below, go to the \"Group Settings\" tab and check \"Show "
 "in REST API\"."
@@ -1055,11 +1264,11 @@ msgstr ""
 "Dans les \"Réglages\" ci-dessous, allez dans l'onglet \"Réglages du groupe\" "
 "et cochez \"Afficher dans l'API REST\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Can I customize the markers on the map?"
 msgstr "Est-ce que je peux personnaliser les marqueurs sur la carte ?"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "Yes, you can customize the marker color and size inside the \"Block "
 "settings\" > \"Render settings\"."
@@ -1067,11 +1276,11 @@ msgstr ""
 "Oui, vous pouvez personnaliser la couleur et la taille du marqueur dans "
 "\"Réglages du bloc\" > \"Réglages d'affichage\"."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "What if I have multiple posts with the same location?"
 msgstr "Que faire si j'ai plusieurs publications avec la même localisation ?"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "The plugin support the clustering for the markers, you can disable it but "
 "then the map will display overlapping markers."
@@ -1079,26 +1288,26 @@ msgstr ""
 "L'extension permet l'agrégation des marqueurs. Cette option est désactivable "
 "cependant les marqueurs se superposeront."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Can I put multiple \"Mappps\" blocks in the same page?"
 msgstr ""
 "Est-ce que je peux utiliser plusieurs blocs \"Mappps\" dans la même page ?"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Yes."
 msgstr "Oui."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Can I put \"Mappps\" and \"Mappps (blocks)\" blocks in the same page?"
 msgstr ""
 "Est-ce que je peux utiliser un bloc de carte \"Mappps\" et un bloc de carte "
 "\"Mappps (version blocs)\" dans la même page ?"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Known bug"
 msgstr "Bug connu"
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "Leaflet is not compatible with Gridjs somehow Gridjs and Leaflet both uses "
 "the property \"window.L\"."
@@ -1106,7 +1315,7 @@ msgstr ""
 "Leaflet n'est pas compatible avec Gridjs étonnamment car Gridjs et Leaflet "
 "utilisent tous deux la propriété « window.L »."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "Depending on which library is called first, the other takes priority and the "
 "first one don't work."
@@ -1114,7 +1323,7 @@ msgstr ""
 "Selon quelle bibliothèque est appelée en premier, l'autre sera prioritaire "
 "et la première ne fonctionnera pas."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid ""
 "We hope this guide helps you get started with the Mappps Plugin. Should you "
 "have any questions or need further assistance, please use the issue section "
@@ -1124,33 +1333,9 @@ msgstr ""
 "l'extension Mappps. Si vous avez des questions ou besoin d'aide avec cette "
 "extension, merci d'utiliser la section Issue sur GitHub."
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Submit an issue"
 msgstr "Envoyer un bug"
-
-#: build/index.js:1
-msgid "Made with"
-msgstr "Fabriqué avec"
-
-#: build/index.js:1
-msgid " by LaTableRouge"
-msgstr " par LaTableRouge"
-
-#: build/index.js:1
-msgid "Visit the developer website"
-msgstr "Visitez le site Web du développeur"
-
-#: build/index.js:1
-msgid "My website"
-msgstr "Mon site web"
-
-#: build/index.js:1
-msgid "Review the code on Github"
-msgstr "Consultez le code sur Github"
-
-#: build/index.js:1
-msgid "Code repository"
-msgstr "Référentiel de code"
 
 #: build/blocks/filters-toggle/block.json
 msgctxt "block title"
@@ -1159,8 +1344,8 @@ msgstr "Permutateur des filtres"
 
 #: build/blocks/filters-toggle/block.json
 msgctxt "block description"
-msgid "The button that'wll open/close the filters."
-msgstr "Le bouton qui ouvrira/fermera les filtres."
+msgid "The button that opens/closes the filters."
+msgstr "Le bouton qui ouvre/ferme les filtres."
 
 #: build/blocks/filters/block.json
 msgctxt "block title"
@@ -1199,7 +1384,7 @@ msgstr "Mappps - (version blocs)"
 
 #: build/blocks/mappps-blocks/block.json build/blocks/mappps/block.json
 msgctxt "block description"
-msgid "A bloc that display maps"
+msgid "A block that displays maps"
 msgstr "Un bloc pour afficher des cartes"
 
 #: build/blocks/mappps-blocks/block.json build/blocks/mappps/block.json

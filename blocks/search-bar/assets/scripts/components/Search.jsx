@@ -25,8 +25,10 @@ function Search({ limitedSearch, setMobileIsMapDisplayed, setSearchValue, setSel
 	}, [])
 
 	useEffect(() => {
-		document.addEventListener('mousedown', handleClickOutside)
-		return () => document.removeEventListener('mousedown', handleClickOutside)
+		// Use the element's own document: in the iframed editor, the block lives in the canvas iframe
+		const ownerDocument = mobileMenuRef.current?.ownerDocument ?? document
+		ownerDocument.addEventListener('mousedown', handleClickOutside)
+		return () => ownerDocument.removeEventListener('mousedown', handleClickOutside)
 	}, [handleClickOutside])
 
 	const handleSubmit = useCallback(

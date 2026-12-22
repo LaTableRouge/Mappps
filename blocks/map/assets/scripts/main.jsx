@@ -35,13 +35,13 @@ export default function Main({ attributes, blockId, inEditor = false, queriedPos
 			const ancestorBlock = node.closest('.wp-block-mppps-mappps-blocks .responsive-wrapper')
 			if (!ancestorBlock) return
 
-			const isMobile = !!window.getComputedStyle(ancestorBlock).getPropertyValue('--is-mobile').length
+			const isMobile = !!ancestorBlock.ownerDocument.defaultView.getComputedStyle(ancestorBlock).getPropertyValue('--is-mobile').length
 			setIsMobileView(isMobile)
 
 			const detailsPopup = ancestorBlock.querySelector('.wp-block-mppps-post-details')
 			if (!detailsPopup) return
 
-			const dir = window.getComputedStyle(detailsPopup, null).getPropertyValue('direction')
+			const dir = detailsPopup.ownerDocument.defaultView.getComputedStyle(detailsPopup, null).getPropertyValue('direction')
 
 			if (isMobileView) {
 				setPopupOffset(detailsPopup.clientHeight * -1)
@@ -71,7 +71,6 @@ export default function Main({ attributes, blockId, inEditor = false, queriedPos
 				inEditor={inEditor}
 				isGeolocated={attributes.isGeolocated}
 				isMobileView={isMobileView}
-				mapTiles={attributes.mapTiles}
 				markerOffset={popupOffset}
 				markerShadow={attributes.haveShadow}
 				markerSize={attributes.selectedMarkerSize}

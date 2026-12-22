@@ -1,6 +1,6 @@
 {
-	"translation-revision-date": "2026-04-29 12:40+0200",
-	"generator": "WP-CLI\/2.12.0",
+	"translation-revision-date": "2026-12-19 09:38+0000",
+	"generator": "WP-CLI\/3.0.1",
 	"source": "build\/index.js",
 	"domain": "messages",
 	"locale_data": {
@@ -85,7 +85,7 @@
 			"Block:": ["V\u00e9rifiez le bloc :"],
 			"Verify that the block is correctly added to your page or post.": ["Assurez vous que le bloc est bien ajout\u00e9 correctement sur la publication souhait\u00e9e."],
 			"Multiple blocks:": ["Blocs multiples :"],
-			"\"Mappps\" and \"Mappps (blocks)\" cannot cohexist on the same page. Consider choosing one or the other.": [
+			"\"Mappps\" and \"Mappps (blocks)\" cannot coexist on the same page. Consider choosing one or the other.": [
 				"\"Mappps\" et \"Mappps (version blocs)\" ne peuvent coexister sur la m\u00eame page. Veuillez choisir l'un ou l'autre."
 			],
 			"Advanced Custom Field (ACF\/SCF) compatibility": ["Compatibilit\u00e9 avec Advanced Custom Field (ACF\/SCF)"],
@@ -127,12 +127,55 @@
 				"Nous esp\u00e9rons que ce guide a pu vous aider \u00e0 comprendre le fonctionnement de l'extension Mappps. Si vous avez des questions ou besoin d'aide avec cette extension, merci d'utiliser la section Issue sur GitHub."
 			],
 			"Submit an issue": ["Envoyer un bug"],
-			"Made with": ["Fabriqu\u00e9 avec"],
-			" by LaTableRouge": [" par LaTableRouge"],
+			"Made with <pizza \/> by LaTableRouge": ["Fait avec <pizza \/> par LaTableRouge"],
 			"Visit the developer website": ["Visitez le site Web du d\u00e9veloppeur"],
 			"My website": ["Mon site web"],
 			"Review the code on Github": ["Consultez le code sur Github"],
-			"Code repository": ["R\u00e9f\u00e9rentiel de code"]
+			"Code repository": ["R\u00e9f\u00e9rentiel de code"],
+			"The URL must start with http:\/\/ or https:\/\/ and contain no spaces or quotes.": [
+				"L'URL doit commencer par http:\/\/ ou https:\/\/ et ne contenir ni espaces ni guillemets."
+			],
+			"The URL must contain %s.": ["L'URL doit contenir %s."],
+			"The label is required.": ["Le libell\u00e9 est obligatoire."],
+			"At least one map layer is required.": ["Au moins une couche de carte est requise."],
+			"The map layers settings are not available in the REST API.": ["Les r\u00e9glages des couches de carte ne sont pas disponibles dans l'API REST."],
+			"The map layers could not be loaded.": ["Les couches de carte n'ont pas pu \u00eatre charg\u00e9es."],
+			"Map layers saved.": ["Couches de carte enregistr\u00e9es."],
+			"The map layers could not be saved.": ["Les couches de carte n'ont pas pu \u00eatre enregistr\u00e9es."],
+			"Map layers": ["Couches de carte"],
+			"Some providers now require an API key: edit the layer and paste the tile URL including your key. CARTO layers were removed for this reason; add them back with your key if needed. Layers listed here are available in the \"Map tiles\" setting of the Mappps blocks. Maps using a deleted layer show the first available one.": [
+				"Certains fournisseurs exigent d\u00e9sormais une cl\u00e9 API : modifiez la couche et collez l'URL des tuiles incluant votre cl\u00e9. Les couches CARTO ont \u00e9t\u00e9 retir\u00e9es pour cette raison ; ajoutez-les \u00e0 nouveau avec votre cl\u00e9 si besoin. Les couches list\u00e9es ici sont disponibles dans le r\u00e9glage \u00ab Style des carreaux de la carte \u00bb des blocs Mappps. Les cartes utilisant une couche supprim\u00e9e affichent la premi\u00e8re couche disponible."
+			],
+			"API keys used in tile URLs are visible to visitors: restrict them to your domain in the provider dashboard.": [
+				"Les cl\u00e9s API utilis\u00e9es dans les URL des tuiles sont visibles par les visiteurs : limitez-les \u00e0 votre domaine dans le tableau de bord du fournisseur."
+			],
+			"Label": ["Libell\u00e9"],
+			"Tile URL": ["URL des tuiles"],
+			"Max zoom": ["Zoom maximum"],
+			"Actions": ["Actions"],
+			"Edited": ["Modifi\u00e9e"],
+			"Deleted": ["Supprim\u00e9e"],
+			"Restore": ["Restaurer"],
+			"Edit": ["Modifier"],
+			"Delete": ["Supprimer"],
+			"Edit \"%s\"": ["Modifier \u00ab %s \u00bb"],
+			"Add a layer": ["Ajouter une couche"],
+			"Tile URL template, e.g. https:\/\/tiles.example.com\/{z}\/{x}\/{y}.png?api_key=YOUR_KEY. Supports {s} and {r}.": [
+				"Mod\u00e8le d'URL des tuiles, par ex. https:\/\/tiles.example.com\/{z}\/{x}\/{y}.png?api_key=VOTRE_CLE. Prend en charge {s} et {r}."
+			],
+			"Credits required by the provider. Links are allowed.": ["Cr\u00e9dits exig\u00e9s par le fournisseur. Les liens sont autoris\u00e9s."],
+			"Attribution": ["Attribution"],
+			"Tile preview": ["Aper\u00e7u de la tuile"],
+			"The tile could not be loaded: check the URL and the API key.": ["La tuile n'a pas pu \u00eatre charg\u00e9e : v\u00e9rifiez l'URL et la cl\u00e9 API."],
+			"Update layer": ["Mettre \u00e0 jour la couche"],
+			"Add layer": ["Ajouter la couche"],
+			"Cancel": ["Annuler"],
+			"Save map layers": ["Enregistrer les couches de carte"],
+			"Unsaved changes": ["Modifications non enregistr\u00e9es"],
+			"The tile layers available in the \"Map tiles\" setting of the blocks are managed on a dedicated page: edit a layer to add your API key, delete the ones you do not need, or add layers from any provider.": [
+				"Les couches disponibles dans le r\u00e9glage \u00ab Style des carreaux de la carte \u00bb des blocs sont g\u00e9r\u00e9es sur une page d\u00e9di\u00e9e : modifiez une couche pour ajouter votre cl\u00e9 API, supprimez celles dont vous n'avez pas besoin ou ajoutez des couches de n'importe quel fournisseur."
+			],
+			"Manage map layers": ["G\u00e9rer les couches de carte"]
 		}
 	}
 }

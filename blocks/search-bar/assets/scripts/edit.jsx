@@ -1,5 +1,3 @@
-import '../styles/editor.scss'
-
 import { useBlockProps } from '@wordpress/block-editor'
 
 import Controls from './components/Controls'

@@ -1,6 +1,6 @@
 {
 	"name": "mappps",
-	"version": "1.7.8",
+	"version": "1.8.0",
 	"description": "A plugin that display maps",
 	"main": "index.js",
 	"keywords": [
@@ -29,7 +29,7 @@
 		"lint:md": "npx markdownlint-cli2 --config linters/.markdownlint.json --fix */**/*.md !**/node_modules/** !**/vendor/**",
 		"beautify:all": "npm run prettier:scss && npm run lint:scss && npm run prettier:js && npm run lint:js && npm run prettier:json && npm run lint:md && composer prettier:php && composer lint:php",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"prepare": "husky install && composer install && npm run build && npm run build:blocks"
+		"prepare": "husky install && composer install && npm run build && npm run build:blocks && trail init --agents cursor --no-global"
 	},
 	"devDependencies": {
 		"@babel/runtime": "^8.0.0",

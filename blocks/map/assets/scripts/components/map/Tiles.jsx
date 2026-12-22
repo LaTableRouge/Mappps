@@ -1,17 +1,5 @@
-import { LayersControl, TileLayer } from 'react-leaflet'
+import TileLayers from '../../../../../../src/helpers/scripts/TileLayers'
 
-export default function Tiles({ inEditor, mapTiles, selectedTiles }) {
-	if (!inEditor) {
-		return <TileLayer attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors' className="mapTiles" url={selectedTiles} />
-	} else {
-		return (
-			<LayersControl position="topright">
-				{mapTiles.map(({ label, value }, index) => (
-					<LayersControl.Overlay key={index} checked={selectedTiles === value} name={label}>
-						<TileLayer attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors' className="mapTiles" url={value} />
-					</LayersControl.Overlay>
-				))}
-			</LayersControl>
-		)
-	}
+export default function Tiles({ inEditor, selectedTiles }) {
+	return <TileLayers inEditor={inEditor} selectedMapTiles={selectedTiles} />
 }
