@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T09:40:05+01:00\n"
+"POT-Creation-Date: 2026-12-22T10:23:45+01:00\n"
 "Project-Id-Version: Mappps 1.7.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/Mappps\n"
 "X-Domain: mappps\n"
@@ -41,60 +41,60 @@ msgstr ""
 msgid "https://mlnop.fr/"
 msgstr ""
 
-#: blocks/post-details/render.php:74
-#: blocks/post-details/render.php:76
-#: blocks/post-details/render.php:78
-#: build/blocks/post-details/render.php:74
-#: build/blocks/post-details/render.php:76
-#: build/blocks/post-details/render.php:78
+#: blocks/post-details/render.php:82
+#: blocks/post-details/render.php:84
+#: blocks/post-details/render.php:86
+#: build/blocks/post-details/render.php:82
+#: build/blocks/post-details/render.php:84
+#: build/blocks/post-details/render.php:86
 #: build/blocks/mappps/assets/index.js:1
 #: build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "Expand"
 msgstr ""
 
-#: blocks/post-details/render.php:77
-#: build/blocks/post-details/render.php:77
+#: blocks/post-details/render.php:85
+#: build/blocks/post-details/render.php:85
 #: build/blocks/mappps/assets/index.js:1
 #: build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "Shrink"
 msgstr ""
 
-#: blocks/post-details/render.php:83
-#: build/blocks/post-details/render.php:83
+#: blocks/post-details/render.php:91
+#: build/blocks/post-details/render.php:91
 #: build/blocks/mappps/assets/index.js:1
 #: build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "Expand/Shrink"
 msgstr ""
 
-#: blocks/post-details/render.php:92
-#: blocks/post-details/render.php:95
-#: build/blocks/post-details/render.php:92
-#: build/blocks/post-details/render.php:95
+#: blocks/post-details/render.php:100
+#: blocks/post-details/render.php:103
+#: build/blocks/post-details/render.php:100
+#: build/blocks/post-details/render.php:103
 #: build/blocks/mappps/assets/index.js:1
 #: build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "Open in new tab"
 msgstr ""
 
-#: blocks/post-details/render.php:106
-#: blocks/post-details/render.php:109
-#: build/blocks/post-details/render.php:106
-#: build/blocks/post-details/render.php:109
+#: blocks/post-details/render.php:114
+#: blocks/post-details/render.php:117
+#: build/blocks/post-details/render.php:114
+#: build/blocks/post-details/render.php:117
 #: build/blocks/mappps/assets/index.js:1
 #: build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
 msgid "View itinerary"
 msgstr ""
 
-#: blocks/post-details/render.php:115
-#: blocks/post-details/render.php:117
-#: blocks/post-details/render.php:120
-#: build/blocks/post-details/render.php:115
-#: build/blocks/post-details/render.php:117
-#: build/blocks/post-details/render.php:120
+#: blocks/post-details/render.php:123
+#: blocks/post-details/render.php:125
+#: blocks/post-details/render.php:128
+#: build/blocks/post-details/render.php:123
+#: build/blocks/post-details/render.php:125
+#: build/blocks/post-details/render.php:128
 #: build/blocks/mappps/assets/index.js:1
 #: build/blocks/mappps/assets/view.js:1
 #: build/blocks/post-details/assets/index.js:1
@@ -105,8 +105,34 @@ msgstr ""
 msgid "Mappps - Blocks"
 msgstr ""
 
-#: includes/custom-fields/register-post-meta.php:45
+#: includes/blocks/elevation.php:178
+msgid "Distance"
+msgstr ""
+
+#: includes/blocks/elevation.php:179
+msgid "Elevation gain"
+msgstr ""
+
+#: includes/blocks/elevation.php:180
+msgid "Elevation loss"
+msgstr ""
+
+#: includes/blocks/elevation.php:181
+msgid "Min. / max. altitude"
+msgstr ""
+
+#. translators: 1: distance in km, 2: min altitude, 3: max altitude
+#: includes/blocks/elevation.php:197
+#, php-format
+msgid "Elevation profile: %1$s km, from %2$s m to %3$s m"
+msgstr ""
+
+#: includes/custom-fields/register-post-meta.php:64
 msgid "Mappps custom image field for posts/pages"
+msgstr ""
+
+#: includes/custom-fields/register-post-meta.php:69
+msgid "Mappps GeoJSON shapes (markers, circles, lines, polygons) for posts/pages"
 msgstr ""
 
 #: includes/links.php:32
@@ -139,11 +165,10 @@ msgstr ""
 #: includes/register-page.php:54
 #: build/index.js:1
 #: build/index.js:4
-#: build/index.js:5
 msgid "Map layers"
 msgstr ""
 
-#: includes/register-page.php:71
+#: includes/register-page.php:73
 msgid "Loading…"
 msgstr ""
 
@@ -153,6 +178,42 @@ msgstr ""
 
 #: includes/tile-layers.php:70
 msgid "Open Topo Map"
+msgstr ""
+
+#: includes/tile-layers.php:77
+msgid "CyclOSM"
+msgstr ""
+
+#: includes/tile-layers.php:84
+msgid "Plan IGN v2 (France)"
+msgstr ""
+
+#: build/blocks/elevation-profile/assets/index.js:1
+msgid "No elevation data for this post. Add a path (LineString) with [lng, lat, elevation] coordinates in its \"mappps_geojson\" field."
+msgstr ""
+
+#: build/blocks/elevation-profile/assets/index.js:1
+msgid "Elevation Profile"
+msgstr ""
+
+#: build/blocks/elevation-profile/assets/index.js:1
+#: build/blocks/loader/assets/index.js:1
+#: build/blocks/map/assets/index.js:1
+#: build/blocks/mappps/assets/index.js:1
+#: build/blocks/post-details/assets/index.js:1
+msgid "Render settings"
+msgstr ""
+
+#: build/blocks/elevation-profile/assets/index.js:1
+msgid "Distance, elevation gain/loss and min/max altitude"
+msgstr ""
+
+#: build/blocks/elevation-profile/assets/index.js:1
+msgid "Display stats?"
+msgstr ""
+
+#: build/blocks/elevation-profile/assets/index.js:1
+msgid "Display elevation chart?"
 msgstr ""
 
 #: build/blocks/filters-toggle/assets/index.js:1
@@ -220,13 +281,6 @@ msgid "Spinner size"
 msgstr ""
 
 #: build/blocks/loader/assets/index.js:1
-#: build/blocks/map/assets/index.js:1
-#: build/blocks/mappps/assets/index.js:1
-#: build/blocks/post-details/assets/index.js:1
-msgid "Render settings"
-msgstr ""
-
-#: build/blocks/loader/assets/index.js:1
 #: build/blocks/mappps/assets/index.js:1
 #: build/blocks/mappps/assets/view.js:1
 msgid "Waiting for data to be loaded"
@@ -275,7 +329,7 @@ msgstr ""
 
 #: build/blocks/map/assets/index.js:1
 #: build/blocks/mappps/assets/index.js:1
-#: build/index.js:5
+#: build/index.js:4
 msgid "Manage map layers"
 msgstr ""
 
@@ -302,6 +356,16 @@ msgstr ""
 #: build/blocks/map/assets/index.js:1
 #: build/blocks/mappps/assets/index.js:1
 msgid "Zoom to marker"
+msgstr ""
+
+#: build/blocks/map/assets/index.js:1
+#: build/blocks/mappps-blocks/assets/view.js:1
+msgid "Exit fullscreen"
+msgstr ""
+
+#: build/blocks/map/assets/index.js:1
+#: build/blocks/mappps-blocks/assets/view.js:1
+msgid "Fullscreen"
 msgstr ""
 
 #: build/blocks/map/assets/index.js:1
@@ -681,6 +745,18 @@ msgid "No post types could be recovered."
 msgstr ""
 
 #: build/blocks/markers/assets/index.js:1
+msgid "The selected marker uses the \"Selected color\""
+msgstr ""
+
+#: build/blocks/markers/assets/index.js:1
+msgid "The selected marker keeps its color"
+msgstr ""
+
+#: build/blocks/markers/assets/index.js:1
+msgid "Change color when selected?"
+msgstr ""
+
+#: build/blocks/markers/assets/index.js:1
 msgid "Select a picture"
 msgstr ""
 
@@ -731,6 +807,10 @@ msgstr ""
 
 #: build/blocks/markers/assets/index.js:1
 msgid "Color"
+msgstr ""
+
+#: build/blocks/markers/assets/index.js:1
+msgid "Selected color"
 msgstr ""
 
 #: build/blocks/markers/assets/index.js:1
@@ -877,17 +957,14 @@ msgid "API keys used in tile URLs are visible to visitors: restrict them to your
 msgstr ""
 
 #: build/index.js:4
-#: build/index.js:5
 msgid "Label"
 msgstr ""
 
 #: build/index.js:4
-#: build/index.js:5
 msgid "Tile URL"
 msgstr ""
 
 #: build/index.js:4
-#: build/index.js:5
 msgid "Max zoom"
 msgstr ""
 
@@ -916,317 +993,431 @@ msgid "Delete"
 msgstr ""
 
 #. translators: %s: layer label
-#: build/index.js:5
+#: build/index.js:4
 #, js-format
 msgid "Edit \"%s\""
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Add a layer"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Tile URL template, e.g. https://tiles.example.com/{z}/{x}/{y}.png?api_key=YOUR_KEY. Supports {s} and {r}."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Credits required by the provider. Links are allowed."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Attribution"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Tile preview"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "The tile could not be loaded: check the URL and the API key."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Update layer"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Add layer"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Cancel"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Save map layers"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Unsaved changes"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Getting Started with the Mappps Plugin"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Welcome to the comprehensive guide on how to get started with our Mappps Plugin. This plugin allows you to display maps with markers based on the latitude and longitude provided in your posts. Follow the steps below to set up and utilize the plugin effectively."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Table of Contents"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Creating Posts with Location Data"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
+msgid "Shapes, paths and multiple markers (GeoJSON)"
+msgstr ""
+
+#: build/index.js:4
 msgid "Displaying the Map"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Individual Marker Pictures"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Troubleshooting"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Q&A"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "To display markers on the map, you need to add latitude and longitude custom fields to your posts. Follow these steps:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Add a New Post:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Go to \"Posts\" > \"Add New\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Enter Post Details:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Fill in the title, excerpt, category, tags and picture."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Add Custom Fields:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Scroll down to the \"Custom Fields\" section."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "If the \"Custom Fields\" section is not visible, enable it by clicking on \"Screen Options\" at the top right of the screen (the three dots) and go to \"Preferences\" then check \"Custom Fields\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Click on \"Add Custom Field\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "In the \"Name\" field, enter or select \"lat\" or \"mappps_lat\" and in the \"Value\" field, enter the latitude coordinate."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Repeat the above step for the \"lng\" or \"mappps_lng\" field."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Publish the Post:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Once all details are filled in, click on \"Publish\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
+msgid "To display polygons, circles, paths (e.g. hiking trails) or several markers for a post, add a custom field named \"mappps_geojson\" (or an ACF/SCF \"Textarea\" field with the same name and \"New Lines\" set to \"No Formatting\") and paste GeoJSON data as its value."
+msgstr ""
+
+#: build/index.js:4
+msgid "GeoJSON only:"
+msgstr ""
+
+#: build/index.js:4
+msgid "The value must be a GeoJSON \"FeatureCollection\", \"Feature\" or geometry. Invalid JSON or any other format is emptied when the post is saved."
+msgstr ""
+
+#: build/index.js:4
+msgid "Other formats:"
+msgstr ""
+
+#: build/index.js:4
+msgid "GPX, KML or CSV files must be converted first, for example on geojson.io. GeoJSON exports from hiking apps can be pasted as-is."
+msgstr ""
+
+#: build/index.js:4
+msgid "Coordinates order:"
+msgstr ""
+
+#: build/index.js:4
+msgid "GeoJSON uses [longitude, latitude], the reverse of the \"lat\"/\"lng\" fields. An optional 3rd value is the elevation in meters."
+msgstr ""
+
+#: build/index.js:4
+msgid "Rendering:"
+msgstr ""
+
+#: build/index.js:4
+msgid "\"Point\" features are displayed as markers, or as circles when a \"radius\" property (in meters) is set. \"LineString\"/\"MultiLineString\" features are displayed as paths and \"Polygon\"/\"MultiPolygon\" features as areas. A marker is added automatically at the start and end of each path (only one when both are at the exact same position)."
+msgstr ""
+
+#: build/index.js:4
+msgid "Styles:"
+msgstr ""
+
+#: build/index.js:4
+msgid "Optional feature properties: \"color\", \"weight\", \"opacity\", \"fillColor\", \"fillOpacity\" and \"dashArray\". Other properties are ignored. Without colors, the marker color is used."
+msgstr ""
+
+#: build/index.js:4
+msgid "Elevation:"
+msgstr ""
+
+#: build/index.js:4
+msgid "Paths with elevation can display their stats and elevation chart: add the \"Elevation Profile\" block inside the \"Post Details\" or \"Post Template\" blocks."
+msgstr ""
+
+#: build/index.js:4
+msgid "With \"lat\"/\"lng\":"
+msgstr ""
+
+#: build/index.js:4
+msgid "Both can be combined. A path start/end marker is not added when a marker already exists at the exact same position."
+msgstr ""
+
+#: build/index.js:4
+msgid "Example: a 500 m red circle and a marker."
+msgstr ""
+
+#: build/index.js:4
 msgid "To display the map on your site, you can use the provided Gutenberg block."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "For the \"Mappps (blocks)\" block, you can set individual marker pictures for each post. This feature allows each marker to display a unique image instead of using the global marker settings."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "In your post editor, scroll down to the \"Custom Fields\" section and add a new custom field."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Set Field Name:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Use \"mappps_marker\" as the field name (this is the exact name required)."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Set Field Value:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Select the image you want to use as the marker picture in the media library."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Enable Individual Pictures:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "In the \"Mappps (blocks)\" block, select the \"Markers\" block and in the \"Marker settings\" section, toggle \"Individual marker pictures\" to enable this feature."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Using Gutenberg Block"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Edit Page/Post:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Open the page or post where you want to add the map."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Add Block:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Click the \"+\" icon to add a new block and search for \"Mappps\" or \"Mappps (blocks)\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Configure Block:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Select the block and configure any additional settings if necessary."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Publish/Update:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Save your changes."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "The tile layers available in the \"Map tiles\" setting of the blocks are managed on a dedicated page: edit a layer to add your API key, delete the ones you do not need, or add layers from any provider."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "If the map does not display correctly, consider the following:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Check Custom Fields:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Ensure that the latitude and longitude fields are correctly added to your posts."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Block:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Verify that the block is correctly added to your page or post."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Multiple blocks:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "\"Mappps\" and \"Mappps (blocks)\" cannot coexist on the same page. Consider choosing one or the other."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Advanced Custom Field (ACF/SCF) compatibility"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "In order to make the plugin work with ACF (or SCF), you'll need to create new fields for your desired post types."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Go to \"Field groups\" and add a new one:"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Then add a new \"Field\" with the type \"Text\" and use \"mappps_lat\" as field name."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Add another one and name it \"mappps_lng\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "It is also possible to add a new field for the marker picture, name it \"mappps_marker\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
+msgid "For shapes and paths, add a \"Textarea\" field named \"mappps_geojson\" and set its \"New Lines\" setting to \"No Formatting\"."
+msgstr ""
+
+#: build/index.js:4
 msgid "In the \"Settings\" below, go to the \"Group Settings\" tab and check \"Show in REST API\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
+msgid "Can I display polygons, circles, paths or multiple markers for a post?"
+msgstr ""
+
+#: build/index.js:4
+msgid "Yes, with the \"mappps_geojson\" custom field."
+msgstr ""
+
+#: build/index.js:4
+msgid "See \"Shapes, paths and multiple markers (GeoJSON)\"."
+msgstr ""
+
+#: build/index.js:4
 msgid "Can I customize the markers on the map?"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Yes, you can customize the marker color and size inside the \"Block settings\" > \"Render settings\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "What if I have multiple posts with the same location?"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "The plugin support the clustering for the markers, you can disable it but then the map will display overlapping markers."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Can I put multiple \"Mappps\" blocks in the same page?"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Yes."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Can I put \"Mappps\" and \"Mappps (blocks)\" blocks in the same page?"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Known bug"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Leaflet is not compatible with Gridjs somehow Gridjs and Leaflet both uses the property \"window.L\"."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Depending on which library is called first, the other takes priority and the first one don't work."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "We hope this guide helps you get started with the Mappps Plugin. Should you have any questions or need further assistance, please use the issue section in the Github."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:4
 msgid "Submit an issue"
+msgstr ""
+
+#: build/blocks/elevation-profile/block.json
+msgctxt "block title"
+msgid "Elevation Profile"
+msgstr ""
+
+#: build/blocks/elevation-profile/block.json
+msgctxt "block description"
+msgid "Displays the elevation stats and profile of the post path (GeoJSON LineString with elevation)."
+msgstr ""
+
+#: build/blocks/elevation-profile/block.json
+msgctxt "block keyword"
+msgid "elevation"
+msgstr ""
+
+#: build/blocks/elevation-profile/block.json
+msgctxt "block keyword"
+msgid "altitude"
+msgstr ""
+
+#: build/blocks/elevation-profile/block.json
+msgctxt "block keyword"
+msgid "trail"
+msgstr ""
+
+#: build/blocks/elevation-profile/block.json
+msgctxt "block keyword"
+msgid "gpx"
 msgstr ""
 
 #: build/blocks/filters-toggle/block.json

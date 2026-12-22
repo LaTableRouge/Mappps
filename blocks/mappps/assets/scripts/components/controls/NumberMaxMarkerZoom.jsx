@@ -11,7 +11,11 @@ export default function InputMaxMarkerZoom({ defaultValue, max, setAttributes })
 			min={0}
 			value={defaultValue}
 			onChange={(value) => {
-				setAttributes({ selectedMaxMarkerZoom: value })
+				// NumberControl returns a string: store a number (attribute type), ignore an empty field
+				const number = parseInt(value, 10)
+				if (Number.isNaN(number)) return
+
+				setAttributes({ selectedMaxMarkerZoom: number })
 			}}
 		/>
 	)

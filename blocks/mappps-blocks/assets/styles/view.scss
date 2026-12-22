@@ -23,4 +23,20 @@
       aspect-ratio: var(--ratio);
     }
   }
+
+  // Fullscreen (map controls button): fill the screen instead of the ratio/max-height of the page layout
+  &:fullscreen {
+    background-color: var(--color-white, #fff);
+
+    .responsive-wrapper {
+      height: 100svh;
+      max-height: 100svh;
+
+      @include container-breakpoint-up(mappps, #{variables.$mobile-breakpoint}) {
+        height: 100svh;
+        max-height: 100svh;
+        aspect-ratio: auto;
+      }
+    }
+  }
 }

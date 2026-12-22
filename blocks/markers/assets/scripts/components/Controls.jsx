@@ -4,6 +4,7 @@ import { __ } from '@wordpress/i18n'
 
 import ColorMap from './controls/ColorMap'
 import MediaIcon from './controls/MediaIcon'
+import ToggleChangeColorOnSelect from './controls/ToggleChangeColorOnSelect'
 import ToggleIndividualMarkerPictures from './controls/ToggleIndividualMarkerPictures'
 import ToggleMarkerCluster from './controls/ToggleMarkerCluster'
 import ToggleMarkerShadow from './controls/ToggleMarkerShadow'
@@ -13,6 +14,7 @@ export default function Controls({ attributes, hasGeolocation, hasSearch, setAtt
 	const {
 		haveShadow,
 		isClustered,
+		selectedActiveMarkerColor,
 		selectedClusterColor,
 		selectedClusterTextColor,
 		selectedGeolocationColor,
@@ -27,6 +29,9 @@ export default function Controls({ attributes, hasGeolocation, hasSearch, setAtt
 		useIndividualMarkerPictures
 	} = attributes
 
+	// No dedicated attribute (it would invalidate the saved map blocks): an empty selected color means "no color change"
+	const changeColorOnSelect = Boolean(selectedActiveMarkerColor)
+
 	return (
 		<InspectorControls>
 			<PanelBody title={__('Global settings', 'mappps')}>
@@ -39,7 +44,17 @@ export default function Controls({ attributes, hasGeolocation, hasSearch, setAtt
 				<UnitSize attributeKey={'selectedMarkerSize'} defaultValue={selectedMarkerSize} setAttributes={setAttributes} />
 				<MediaIcon attributeKey={'selectedMarkerIcon'} defaultValue={selectedMarkerIcon} setAttributes={setAttributes} />
 				{!Object.keys(selectedMarkerIcon).length && (
-					<ColorMap settings={[{ value: selectedMarkerColor, label: __('Color', 'mappps'), onChange: (value) => setAttributes({ selectedMarkerColor: value }) }]} />
+					<>
+						<ToggleChangeColorOnSelect defaultValue={changeColorOnSelect} setAttributes={setAttributes} />
+						<ColorMap
+							settings={[
+								{ value: selectedMarkerColor, label: __('Color', 'mappps'), onChange: (value) => setAttributes({ selectedMarkerColor: value }) },
+								changeColorOnSelect
+									? { value: selectedActiveMarkerColor, label: __('Selected color', 'mappps'), onChange: (value) => setAttributes({ selectedActiveMarkerColor: value ?? '' }) }
+									: false
+							].filter(Boolean)}
+						/>
+					</>
 				)}
 			</PanelBody>
 

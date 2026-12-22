@@ -1,8 +1,29 @@
+import { useEffect, useState } from '@wordpress/element'
 import { __ } from '@wordpress/i18n'
 import { useMap } from 'react-leaflet'
 
-export default function MapControls({ geolocationCoordinates, isGeolocated, setGeolocationCoordinates, setSelectedPost, setSelectedSearchResult }) {
+// The whole Mappps (blocks) block goes fullscreen: sidebar, map and post details
+const FULLSCREEN_TARGET = '.wp-block-mppps-mappps-blocks'
+
+export default function MapControls({ geolocationCoordinates, inEditor = false, isGeolocated, setGeolocationCoordinates, setSelectedPost, setSelectedSearchResult }) {
 	const map = useMap()
+	const [isFullscreen, setIsFullscreen] = useState(false)
+
+	// Hidden in the editor (iframe) and where element fullscreen is not supported (e.g. iPhone)
+	const canFullscreen = !inEditor && Boolean(document.fullscreenEnabled)
+
+	useEffect(() => {
+		if (!canFullscreen) return
+
+		const handleFullscreenChange = () => {
+			const target = map.getContainer().closest(FULLSCREEN_TARGET)
+			setIsFullscreen(Boolean(target) && document.fullscreenElement === target)
+			map.invalidateSize()
+		}
+
+		document.addEventListener('fullscreenchange', handleFullscreenChange)
+		return () => document.removeEventListener('fullscreenchange', handleFullscreenChange)
+	}, [map, canFullscreen])
 
 	const handleZoomIn = (e) => {
 		e.preventDefault()
@@ -23,6 +44,22 @@ export default function MapControls({ geolocationCoordinates, isGeolocated, setG
 		setGeolocationCoordinates({})
 		setSelectedSearchResult({})
 	}
+
+	const handleFullscreen = async (e) => {
+		e.preventDefault()
+
+		try {
+			if (document.fullscreenElement) {
+				await document.exitFullscreen()
+			} else {
+				await map.getContainer().closest(FULLSCREEN_TARGET)?.requestFullscreen()
+			}
+		} catch (error) {
+			console.warn('Mappps: fullscreen is not available.', error)
+		}
+	}
+
+	const fullscreenLabel = isFullscreen ? __('Exit fullscreen', 'mappps') : __('Fullscreen', 'mappps')
 
 	const handleGeolocation = (e) => {
 		e.preventDefault()
@@ -73,6 +110,20 @@ export default function MapControls({ geolocationCoordinates, isGeolocated, setG
 					>
 						<span aria-hidden="true" className="icon-mappps-refresh" />
 					</a>
+					{canFullscreen && (
+						<a
+							aria-disabled="false"
+							aria-label={fullscreenLabel}
+							aria-pressed={isFullscreen}
+							className="leaflet-control-fullscreen"
+							href="#"
+							role="button"
+							title={fullscreenLabel}
+							onClick={handleFullscreen}
+						>
+							<span aria-hidden="true" className={isFullscreen ? 'icon-mappps-fullscreen-exit' : 'icon-mappps-fullscreen'} />
+						</a>
+					)}
 					{isGeolocated && (
 						<a
 							aria-disabled="false"

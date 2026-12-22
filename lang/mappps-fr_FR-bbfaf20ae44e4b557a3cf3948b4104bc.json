@@ -1,5 +1,5 @@
 {
-	"translation-revision-date": "2026-12-19 09:38+0000",
+	"translation-revision-date": "2026-12-22T09:23:58+00:00",
 	"generator": "WP-CLI\/3.0.1",
 	"source": "build\/blocks\/mappps\/assets\/index.js",
 	"domain": "messages",
@@ -12,6 +12,7 @@
 			"Open in new tab": ["Ouvrir dans un nouvel onglet"],
 			"View itinerary": ["Voir l'itin\u00e9raire"],
 			"Close preview": ["Fermer la pr\u00e9visualisation"],
+			"Render settings": ["R\u00e9glages d'affichage"],
 			"Close filters": ["Fermer les filtres"],
 			"Open filters": ["Ouvrir les filtres"],
 			"Filters": ["Filtres"],
@@ -22,7 +23,6 @@
 			"Data settings": ["R\u00e9glages des donn\u00e9es"],
 			"Reset": ["R\u00e9initialiser"],
 			"Filter": ["Filtrer"],
-			"Render settings": ["R\u00e9glages d'affichage"],
 			"Waiting for data to be loaded": ["En attente du chargement des donn\u00e9es"],
 			"Click me to load the block": ["Cliquez pour charger le bloc"],
 			"The padding value for the bounds of the map": ["Valeur de la marge interne pour les bordures de la carte"],
@@ -31,6 +31,8 @@
 			"Maximum marker zoom": ["Niveau de zoom maximal du marqueur"],
 			"The maximum zoom level allowed for the map": ["Le niveau de zoom maximal autoris\u00e9 sur la carte"],
 			"Maximum zoom": ["Zoom maximal"],
+			"Custom URL (legacy)": ["URL personnalis\u00e9e (ancienne version)"],
+			"Manage map layers": ["G\u00e9rer les couches de carte"],
 			"Map tiles": ["Style des carreaux de la carte"],
 			"Users will be able to geolocate themselves": ["Les utilisateurs pourront se g\u00e9olocaliser"],
 			"Geolocation": ["G\u00e9olocalisation"],
@@ -95,9 +97,7 @@
 			"On multilingual sites, posts are selected based on the current page language.": [
 				"Sur les sites multilingues, les publications sont selectionnees selon la langue de la page courante."
 			],
-			"No post types could be recovered.": ["Aucun type de publication n'a pu \u00eatre r\u00e9cup\u00e9r\u00e9."],
-			"Manage map layers": ["G\u00e9rer les couches de carte"],
-			"Custom URL (legacy)": ["URL personnalis\u00e9e (ancienne version)"]
+			"No post types could be recovered.": ["Aucun type de publication n'a pu \u00eatre r\u00e9cup\u00e9r\u00e9."]
 		}
 	}
 }

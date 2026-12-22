@@ -1,5 +1,5 @@
 {
-	"translation-revision-date": "2026-12-19 09:38+0000",
+	"translation-revision-date": "2026-12-22T09:23:58+00:00",
 	"generator": "WP-CLI\/3.0.1",
 	"source": "build\/index.js",
 	"domain": "messages",
@@ -8,6 +8,9 @@
 			"": { "domain": "messages", "lang": "fr_FR", "plural-forms": "nplurals=2; plural=(n != 1);" },
 			"Mappps": ["Mappps"],
 			"View Mappps changelog on WordPress.org (opens in a new tab)": ["Consultez le journal des modifications de Mappps sur WordPress.org (s'ouvre dans un nouvel onglet)"],
+			"Map layers": ["Couches de carte"],
+			"Reset": ["R\u00e9initialiser"],
+			"Manage map layers": ["G\u00e9rer les couches de carte"],
 			"Remove picture": ["Supprimer l'image"],
 			"Select picture": ["Selectionner une image"],
 			"Use this picture": ["Utilisez cette image"],
@@ -18,115 +21,6 @@
 			"Documentation": ["Documentation"],
 			"Leave a review for Mappps on WordPress.org (opens in a new tab)": ["Laissez un avis sur Mappps sur WordPress.org (s'ouvre dans un nouvel onglet)"],
 			"Leave a review": ["Laisser un avis"],
-			"Getting Started with the Mappps Plugin": ["Premiers pas avec l'extension Mappps"],
-			"Welcome to the comprehensive guide on how to get started with our Mappps Plugin. This plugin allows you to display maps with markers based on the latitude and longitude provided in your posts. Follow the steps below to set up and utilize the plugin effectively.": [
-				"Bienvenue dans le guide de d\u00e9marrage de l'extension Mappps. Cette extension vous permet d'afficher des cartes avec des marqueurs bas\u00e9s sur des latitudes et longitudes fournies dans vos publications. Suivez les \u00e9tapes ci-dessous pour configurer le plugin et apprendre \u00e0 l'utiliser."
-			],
-			"Table of Contents": ["Table des mati\u00e8res"],
-			"Creating Posts with Location Data": ["Cr\u00e9er des publications avec des donn\u00e9es g\u00e9ographiques"],
-			"Displaying the Map": ["Afficher la carte"],
-			"Individual Marker Pictures": ["Images individuelles des marqueurs"],
-			"Troubleshooting": ["D\u00e9pannage"],
-			"Q&A": ["FAQ"],
-			"To display markers on the map, you need to add latitude and longitude custom fields to your posts. Follow these steps:": [
-				"Pour afficher des marqueurs sur la carte, vous devez ajouter des champs personnalis\u00e9s de latitude et de longitude \u00e0 vos publications. Voici comment proc\u00e9der :"
-			],
-			"Add a New Post:": ["Ajouter un nouvel article :"],
-			"Go to \"Posts\" > \"Add New\".": ["Rendez vous dans \"Articles\" > \" Ajouter un nouvel article\"."],
-			"Enter Post Details:": ["Saisissez les informations de la publication :"],
-			"Fill in the title, excerpt, category, tags and picture.": ["Compl\u00e9tez le titre, l'extrait, la\/les cat\u00e9gorie(s), les \u00e9tiquettes et l'image \u00e0 la une."],
-			"Add Custom Fields:": ["Ajouter un champ personnalis\u00e9 :"],
-			"Scroll down to the \"Custom Fields\" section.": ["Faites d\u00e9filer la page jusqu'\u00e0 la section \"Champs personnalis\u00e9s\"."],
-			"If the \"Custom Fields\" section is not visible, enable it by clicking on \"Screen Options\" at the top right of the screen (the three dots) and go to \"Preferences\" then check \"Custom Fields\".": [
-				"Si la section \"Champs personnalis\u00e9s\" n'est pas visible, activez-la en cliquant sur \"Options\" en haut \u00e0 droite de l'\u00e9cran (les trois points), puis allez dans \"Pr\u00e9f\u00e9rences\" et cochez \"Champs personnalis\u00e9s\"."
-			],
-			"Click on \"Add Custom Field\".": ["Cliquez sur \"Ajouter un champ personnalis\u00e9\"."],
-			"In the \"Name\" field, enter or select \"lat\" or \"mappps_lat\" and in the \"Value\" field, enter the latitude coordinate.": [
-				"Dans le champ \"Nom\", ajoutez ou s\u00e9lectionnez \"lat\" ou \"mappps_lat\" puis ajoutez la coordonn\u00e9e de latitude."
-			],
-			"Repeat the above step for the \"lng\" or \"mappps_lng\" field.": ["R\u00e9p\u00e9tez l'\u00e9tape ci-dessus pour le champ \"lng\" ou \"mappps_lng\"."],
-			"Publish the Post:": ["Publiez l'article :"],
-			"Once all details are filled in, click on \"Publish\".": ["Une fois toutes les informations remplis, cliquez sur \"Publier\"."],
-			"To display the map on your site, you can use the provided Gutenberg block.": ["Pour afficher la carte sur votre site, vous pouvez utiliser le bloc Gutenberg fourni."],
-			"For the \"Mappps (blocks)\" block, you can set individual marker pictures for each post. This feature allows each marker to display a unique image instead of using the global marker settings.": [
-				"Pour le bloc \u00ab Mappps (blocs) \u00bb, vous pouvez d\u00e9finir des images de marqueurs individuelles pour chaque publication. Cette fonctionnalit\u00e9 permet \u00e0 chaque marqueur d'afficher une image unique au lieu d'utiliser les param\u00e8tres globaux des marqueurs."
-			],
-			"In your post editor, scroll down to the \"Custom Fields\" section and add a new custom field.": [
-				"Dans votre \u00e9diteur de publication, faites d\u00e9filer vers le bas jusqu'\u00e0 la section \u00ab Champs personnalis\u00e9s \u00bb et ajoutez un nouveau champ personnalis\u00e9."
-			],
-			"Set Field Name:": ["D\u00e9finir le nom du champ :"],
-			"Use \"mappps_marker\" as the field name (this is the exact name required).": ["Utilisez \u00ab mappps_marker \u00bb comme nom de champ (il s'agit du nom exact requis)."],
-			"Set Field Value:": ["D\u00e9finir la valeur du champ :"],
-			"Select the image you want to use as the marker picture in the media library.": [
-				"S\u00e9lectionnez l'image que vous souhaitez utiliser comme image de marqueur dans la biblioth\u00e8que multim\u00e9dia."
-			],
-			"Enable Individual Pictures:": ["Activer les images individuelles :"],
-			"In the \"Mappps (blocks)\" block, select the \"Markers\" block and in the \"Marker settings\" section, toggle \"Individual marker pictures\" to enable this feature.": [
-				"Dans le bloc \u00ab Mappps (blocs) \u00bb, s\u00e9lectionnez le bloc \u00ab Marqueurs \u00bb et, dans la section \u00ab Param\u00e8tres des marqueurs \u00bb, activez l'option \u00ab Images de marqueurs individuelles \u00bb pour activer cette fonctionnalit\u00e9."
-			],
-			"Using Gutenberg Block": ["Utilisation du bloc Gutenberg"],
-			"Edit Page\/Post:": ["Modifier la publication :"],
-			"Open the page or post where you want to add the map.": ["S\u00e9lectionnez la page ou l'article o\u00f9 vous souhaitez afficher la carte."],
-			"Add Block:": ["Ajouter un bloc :"],
-			"Click the \"+\" icon to add a new block and search for \"Mappps\" or \"Mappps (blocks)\".": [
-				"Cliquez sur l'ic\u00f4ne \"+\" pour ajouter un nouveau bloc et cherchez \"Mappps\" ou \"Mappps (blocs)\"."
-			],
-			"Configure Block:": ["Configurer le bloc :"],
-			"Select the block and configure any additional settings if necessary.": ["S\u00e9lectionnez le bloc et configurez tout les r\u00e9glages \u00e0 votre convenance."],
-			"Publish\/Update:": ["Publier\/Mettre \u00e0 jour :"],
-			"Save your changes.": ["Sauvegardez vos modifications."],
-			"If the map does not display correctly, consider the following:": [
-				"Si la carte ne s'affiche pas correctement, les points suivants peuvent peut-\u00eatre poser probl\u00e8me :"
-			],
-			"Check Custom Fields:": ["V\u00e9rifiez les champs personnalis\u00e9s :"],
-			"Ensure that the latitude and longitude fields are correctly added to your posts.": [
-				"Assurez-vous que les champs de latitude et de longitude sont correctement ajout\u00e9s \u00e0 vos publications."
-			],
-			"Block:": ["V\u00e9rifiez le bloc :"],
-			"Verify that the block is correctly added to your page or post.": ["Assurez vous que le bloc est bien ajout\u00e9 correctement sur la publication souhait\u00e9e."],
-			"Multiple blocks:": ["Blocs multiples :"],
-			"\"Mappps\" and \"Mappps (blocks)\" cannot coexist on the same page. Consider choosing one or the other.": [
-				"\"Mappps\" et \"Mappps (version blocs)\" ne peuvent coexister sur la m\u00eame page. Veuillez choisir l'un ou l'autre."
-			],
-			"Advanced Custom Field (ACF\/SCF) compatibility": ["Compatibilit\u00e9 avec Advanced Custom Field (ACF\/SCF)"],
-			"In order to make the plugin work with ACF (or SCF), you'll need to create new fields for your desired post types.": [
-				"Afin de faire fonctionner le plugin avec ACF (ou SCF), vous devrez cr\u00e9er un nouveau champ pour les types de publications souhait\u00e9es."
-			],
-			"Go to \"Field groups\" and add a new one:": ["Allez dans \"Groupe de champs\" et cr\u00e9ez-en un nouveau :"],
-			"Then add a new \"Field\" with the type \"Text\" and use \"mappps_lat\" as field name.": [
-				"Puis ajoutez un nouveau \"Champ\" avec le type \"Texte\" et donnez lui le nom de champs \"mappps_lat\"."
-			],
-			"Add another one and name it \"mappps_lng\".": ["Ajoutez en un autre et nommez le \"mappps_lng\"."],
-			"It is also possible to add a new field for the marker picture, name it \"mappps_marker\".": [
-				"Il est \u00e9galement possible d'ajouter un nouveau champ pour l'image du marqueur, nomm\u00e9 \u00ab mappps_marker \u00bb."
-			],
-			"In the \"Settings\" below, go to the \"Group Settings\" tab and check \"Show in REST API\".": [
-				"Dans les \"R\u00e9glages\" ci-dessous, allez dans l'onglet \"R\u00e9glages du groupe\" et cochez \"Afficher dans l'API REST\"."
-			],
-			"Can I customize the markers on the map?": ["Est-ce que je peux personnaliser les marqueurs sur la carte ?"],
-			"Yes, you can customize the marker color and size inside the \"Block settings\" > \"Render settings\".": [
-				"Oui, vous pouvez personnaliser la couleur et la taille du marqueur dans \"R\u00e9glages du bloc\" > \"R\u00e9glages d'affichage\"."
-			],
-			"What if I have multiple posts with the same location?": ["Que faire si j'ai plusieurs publications avec la m\u00eame localisation ?"],
-			"The plugin support the clustering for the markers, you can disable it but then the map will display overlapping markers.": [
-				"L'extension permet l'agr\u00e9gation des marqueurs. Cette option est d\u00e9sactivable cependant les marqueurs se superposeront."
-			],
-			"Can I put multiple \"Mappps\" blocks in the same page?": ["Est-ce que je peux utiliser plusieurs blocs \"Mappps\" dans la m\u00eame page ?"],
-			"Yes.": ["Oui."],
-			"Can I put \"Mappps\" and \"Mappps (blocks)\" blocks in the same page?": [
-				"Est-ce que je peux utiliser un bloc de carte \"Mappps\" et un bloc de carte \"Mappps (version blocs)\" dans la m\u00eame page ?"
-			],
-			"Known bug": ["Bug connu"],
-			"Leaflet is not compatible with Gridjs somehow Gridjs and Leaflet both uses the property \"window.L\".": [
-				"Leaflet n'est pas compatible avec Gridjs \u00e9tonnamment car Gridjs et Leaflet utilisent tous deux la propri\u00e9t\u00e9 \u00ab window.L \u00bb."
-			],
-			"Depending on which library is called first, the other takes priority and the first one don't work.": [
-				"Selon quelle biblioth\u00e8que est appel\u00e9e en premier, l'autre sera prioritaire et la premi\u00e8re ne fonctionnera pas."
-			],
-			"We hope this guide helps you get started with the Mappps Plugin. Should you have any questions or need further assistance, please use the issue section in the Github.": [
-				"Nous esp\u00e9rons que ce guide a pu vous aider \u00e0 comprendre le fonctionnement de l'extension Mappps. Si vous avez des questions ou besoin d'aide avec cette extension, merci d'utiliser la section Issue sur GitHub."
-			],
-			"Submit an issue": ["Envoyer un bug"],
 			"Made with <pizza \/> by LaTableRouge": ["Fait avec <pizza \/> par LaTableRouge"],
 			"Visit the developer website": ["Visitez le site Web du d\u00e9veloppeur"],
 			"My website": ["Mon site web"],
@@ -136,13 +30,12 @@
 				"L'URL doit commencer par http:\/\/ ou https:\/\/ et ne contenir ni espaces ni guillemets."
 			],
 			"The URL must contain %s.": ["L'URL doit contenir %s."],
-			"The label is required.": ["Le libell\u00e9 est obligatoire."],
 			"At least one map layer is required.": ["Au moins une couche de carte est requise."],
+			"The label is required.": ["Le libell\u00e9 est obligatoire."],
 			"The map layers settings are not available in the REST API.": ["Les r\u00e9glages des couches de carte ne sont pas disponibles dans l'API REST."],
 			"The map layers could not be loaded.": ["Les couches de carte n'ont pas pu \u00eatre charg\u00e9es."],
 			"Map layers saved.": ["Couches de carte enregistr\u00e9es."],
 			"The map layers could not be saved.": ["Les couches de carte n'ont pas pu \u00eatre enregistr\u00e9es."],
-			"Map layers": ["Couches de carte"],
 			"Some providers now require an API key: edit the layer and paste the tile URL including your key. CARTO layers were removed for this reason; add them back with your key if needed. Layers listed here are available in the \"Map tiles\" setting of the Mappps blocks. Maps using a deleted layer show the first available one.": [
 				"Certains fournisseurs exigent d\u00e9sormais une cl\u00e9 API : modifiez la couche et collez l'URL des tuiles incluant votre cl\u00e9. Les couches CARTO ont \u00e9t\u00e9 retir\u00e9es pour cette raison ; ajoutez-les \u00e0 nouveau avec votre cl\u00e9 si besoin. Les couches list\u00e9es ici sont disponibles dans le r\u00e9glage \u00ab Style des carreaux de la carte \u00bb des blocs Mappps. Les cartes utilisant une couche supprim\u00e9e affichent la premi\u00e8re couche disponible."
 			],
@@ -172,10 +65,159 @@
 			"Cancel": ["Annuler"],
 			"Save map layers": ["Enregistrer les couches de carte"],
 			"Unsaved changes": ["Modifications non enregistr\u00e9es"],
+			"Getting Started with the Mappps Plugin": ["Premiers pas avec l'extension Mappps"],
+			"Welcome to the comprehensive guide on how to get started with our Mappps Plugin. This plugin allows you to display maps with markers based on the latitude and longitude provided in your posts. Follow the steps below to set up and utilize the plugin effectively.": [
+				"Bienvenue dans le guide de d\u00e9marrage de l'extension Mappps. Cette extension vous permet d'afficher des cartes avec des marqueurs bas\u00e9s sur des latitudes et longitudes fournies dans vos publications. Suivez les \u00e9tapes ci-dessous pour configurer le plugin et apprendre \u00e0 l'utiliser."
+			],
+			"Table of Contents": ["Table des mati\u00e8res"],
+			"Creating Posts with Location Data": ["Cr\u00e9er des publications avec des donn\u00e9es g\u00e9ographiques"],
+			"Shapes, paths and multiple markers (GeoJSON)": ["Formes, trac\u00e9s et marqueurs multiples (GeoJSON)"],
+			"Displaying the Map": ["Afficher la carte"],
+			"Individual Marker Pictures": ["Images individuelles des marqueurs"],
+			"Troubleshooting": ["D\u00e9pannage"],
+			"Q&A": ["FAQ"],
+			"To display markers on the map, you need to add latitude and longitude custom fields to your posts. Follow these steps:": [
+				"Pour afficher des marqueurs sur la carte, vous devez ajouter des champs personnalis\u00e9s de latitude et de longitude \u00e0 vos publications. Voici comment proc\u00e9der :"
+			],
+			"Add a New Post:": ["Ajouter un nouvel article :"],
+			"Go to \"Posts\" > \"Add New\".": ["Rendez vous dans \"Articles\" > \" Ajouter un nouvel article\"."],
+			"Enter Post Details:": ["Saisissez les informations de la publication :"],
+			"Fill in the title, excerpt, category, tags and picture.": ["Compl\u00e9tez le titre, l'extrait, la\/les cat\u00e9gorie(s), les \u00e9tiquettes et l'image \u00e0 la une."],
+			"Add Custom Fields:": ["Ajouter un champ personnalis\u00e9 :"],
+			"Scroll down to the \"Custom Fields\" section.": ["Faites d\u00e9filer la page jusqu'\u00e0 la section \"Champs personnalis\u00e9s\"."],
+			"If the \"Custom Fields\" section is not visible, enable it by clicking on \"Screen Options\" at the top right of the screen (the three dots) and go to \"Preferences\" then check \"Custom Fields\".": [
+				"Si la section \"Champs personnalis\u00e9s\" n'est pas visible, activez-la en cliquant sur \"Options\" en haut \u00e0 droite de l'\u00e9cran (les trois points), puis allez dans \"Pr\u00e9f\u00e9rences\" et cochez \"Champs personnalis\u00e9s\"."
+			],
+			"Click on \"Add Custom Field\".": ["Cliquez sur \"Ajouter un champ personnalis\u00e9\"."],
+			"In the \"Name\" field, enter or select \"lat\" or \"mappps_lat\" and in the \"Value\" field, enter the latitude coordinate.": [
+				"Dans le champ \"Nom\", ajoutez ou s\u00e9lectionnez \"lat\" ou \"mappps_lat\" puis ajoutez la coordonn\u00e9e de latitude."
+			],
+			"Repeat the above step for the \"lng\" or \"mappps_lng\" field.": ["R\u00e9p\u00e9tez l'\u00e9tape ci-dessus pour le champ \"lng\" ou \"mappps_lng\"."],
+			"Publish the Post:": ["Publiez l'article :"],
+			"Once all details are filled in, click on \"Publish\".": ["Une fois toutes les informations remplis, cliquez sur \"Publier\"."],
+			"To display polygons, circles, paths (e.g. hiking trails) or several markers for a post, add a custom field named \"mappps_geojson\" (or an ACF\/SCF \"Textarea\" field with the same name and \"New Lines\" set to \"No Formatting\") and paste GeoJSON data as its value.": [
+				"Pour afficher des polygones, des cercles, des trac\u00e9s (ex. : sentiers de randonn\u00e9e) ou plusieurs marqueurs pour une publication, ajoutez un champ personnalis\u00e9 nomm\u00e9 \"mappps_geojson\" (ou un champ ACF\/SCF \"Zone de texte\" du m\u00eame nom avec \"Nouvelles lignes\" r\u00e9gl\u00e9 sur \"Pas de formatage\") et collez des donn\u00e9es GeoJSON comme valeur."
+			],
+			"GeoJSON only:": ["GeoJSON uniquement :"],
+			"The value must be a GeoJSON \"FeatureCollection\", \"Feature\" or geometry. Invalid JSON or any other format is emptied when the post is saved.": [
+				"La valeur doit \u00eatre une \"FeatureCollection\", une \"Feature\" ou une g\u00e9om\u00e9trie GeoJSON. Un JSON invalide ou tout autre format est vid\u00e9 \u00e0 l'enregistrement de la publication."
+			],
+			"Other formats:": ["Autres formats :"],
+			"GPX, KML or CSV files must be converted first, for example on geojson.io. GeoJSON exports from hiking apps can be pasted as-is.": [
+				"Les fichiers GPX, KML ou CSV doivent d'abord \u00eatre convertis, par exemple sur geojson.io. Les exports GeoJSON des applications de randonn\u00e9e peuvent \u00eatre coll\u00e9s tels quels."
+			],
+			"Coordinates order:": ["Ordre des coordonn\u00e9es :"],
+			"GeoJSON uses [longitude, latitude], the reverse of the \"lat\"\/\"lng\" fields. An optional 3rd value is the elevation in meters.": [
+				"GeoJSON utilise [longitude, latitude], l'inverse des champs \"lat\"\/\"lng\". Une 3e valeur facultative correspond \u00e0 l'altitude en m\u00e8tres."
+			],
+			"Rendering:": ["Affichage :"],
+			"\"Point\" features are displayed as markers, or as circles when a \"radius\" property (in meters) is set. \"LineString\"\/\"MultiLineString\" features are displayed as paths and \"Polygon\"\/\"MultiPolygon\" features as areas. A marker is added automatically at the start and end of each path (only one when both are at the exact same position).": [
+				"Les \u00e9l\u00e9ments \"Point\" sont affich\u00e9s comme des marqueurs, ou comme des cercles lorsqu'une propri\u00e9t\u00e9 \"radius\" (en m\u00e8tres) est d\u00e9finie. Les \u00e9l\u00e9ments \"LineString\"\/\"MultiLineString\" sont affich\u00e9s comme des trac\u00e9s et les \u00e9l\u00e9ments \"Polygon\"\/\"MultiPolygon\" comme des zones. Un marqueur est ajout\u00e9 automatiquement au d\u00e9but et \u00e0 la fin de chaque trac\u00e9 (un seul lorsque les deux sont exactement \u00e0 la m\u00eame position)."
+			],
+			"Styles:": ["Styles :"],
+			"Optional feature properties: \"color\", \"weight\", \"opacity\", \"fillColor\", \"fillOpacity\" and \"dashArray\". Other properties are ignored. Without colors, the marker color is used.": [
+				"Propri\u00e9t\u00e9s facultatives des \u00e9l\u00e9ments : \"color\", \"weight\", \"opacity\", \"fillColor\", \"fillOpacity\" et \"dashArray\". Les autres propri\u00e9t\u00e9s sont ignor\u00e9es. Sans couleur, la couleur des marqueurs est utilis\u00e9e."
+			],
+			"Elevation:": ["Altitude :"],
+			"Paths with elevation can display their stats and elevation chart: add the \"Elevation Profile\" block inside the \"Post Details\" or \"Post Template\" blocks.": [
+				"Les trac\u00e9s avec altitude peuvent afficher leurs statistiques et leur graphique altim\u00e9trique : ajoutez le bloc \"Profil altim\u00e9trique\" dans les blocs \"Informations de la publication\" ou \"Mod\u00e8le de publication\"."
+			],
+			"With \"lat\"\/\"lng\":": ["Avec \"lat\"\/\"lng\" :"],
+			"Both can be combined. A path start\/end marker is not added when a marker already exists at the exact same position.": [
+				"Les deux peuvent \u00eatre combin\u00e9s. Un marqueur de d\u00e9but\/fin de trac\u00e9 n'est pas ajout\u00e9 lorsqu'un marqueur existe d\u00e9j\u00e0 exactement \u00e0 la m\u00eame position."
+			],
+			"Example: a 500 m red circle and a marker.": ["Exemple : un cercle rouge de 500 m et un marqueur."],
+			"To display the map on your site, you can use the provided Gutenberg block.": ["Pour afficher la carte sur votre site, vous pouvez utiliser le bloc Gutenberg fourni."],
+			"For the \"Mappps (blocks)\" block, you can set individual marker pictures for each post. This feature allows each marker to display a unique image instead of using the global marker settings.": [
+				"Pour le bloc \u00ab Mappps (blocs) \u00bb, vous pouvez d\u00e9finir des images de marqueurs individuelles pour chaque publication. Cette fonctionnalit\u00e9 permet \u00e0 chaque marqueur d'afficher une image unique au lieu d'utiliser les param\u00e8tres globaux des marqueurs."
+			],
+			"In your post editor, scroll down to the \"Custom Fields\" section and add a new custom field.": [
+				"Dans votre \u00e9diteur de publication, faites d\u00e9filer vers le bas jusqu'\u00e0 la section \u00ab Champs personnalis\u00e9s \u00bb et ajoutez un nouveau champ personnalis\u00e9."
+			],
+			"Set Field Name:": ["D\u00e9finir le nom du champ :"],
+			"Use \"mappps_marker\" as the field name (this is the exact name required).": ["Utilisez \u00ab mappps_marker \u00bb comme nom de champ (il s'agit du nom exact requis)."],
+			"Set Field Value:": ["D\u00e9finir la valeur du champ :"],
+			"Select the image you want to use as the marker picture in the media library.": [
+				"S\u00e9lectionnez l'image que vous souhaitez utiliser comme image de marqueur dans la biblioth\u00e8que multim\u00e9dia."
+			],
+			"Enable Individual Pictures:": ["Activer les images individuelles :"],
+			"In the \"Mappps (blocks)\" block, select the \"Markers\" block and in the \"Marker settings\" section, toggle \"Individual marker pictures\" to enable this feature.": [
+				"Dans le bloc \u00ab Mappps (blocs) \u00bb, s\u00e9lectionnez le bloc \u00ab Marqueurs \u00bb et, dans la section \u00ab Param\u00e8tres des marqueurs \u00bb, activez l'option \u00ab Images de marqueurs individuelles \u00bb pour activer cette fonctionnalit\u00e9."
+			],
+			"Using Gutenberg Block": ["Utilisation du bloc Gutenberg"],
+			"Edit Page\/Post:": ["Modifier la publication :"],
+			"Open the page or post where you want to add the map.": ["S\u00e9lectionnez la page ou l'article o\u00f9 vous souhaitez afficher la carte."],
+			"Add Block:": ["Ajouter un bloc :"],
+			"Click the \"+\" icon to add a new block and search for \"Mappps\" or \"Mappps (blocks)\".": [
+				"Cliquez sur l'ic\u00f4ne \"+\" pour ajouter un nouveau bloc et cherchez \"Mappps\" ou \"Mappps (blocs)\"."
+			],
+			"Configure Block:": ["Configurer le bloc :"],
+			"Select the block and configure any additional settings if necessary.": ["S\u00e9lectionnez le bloc et configurez tout les r\u00e9glages \u00e0 votre convenance."],
+			"Publish\/Update:": ["Publier\/Mettre \u00e0 jour :"],
+			"Save your changes.": ["Sauvegardez vos modifications."],
 			"The tile layers available in the \"Map tiles\" setting of the blocks are managed on a dedicated page: edit a layer to add your API key, delete the ones you do not need, or add layers from any provider.": [
 				"Les couches disponibles dans le r\u00e9glage \u00ab Style des carreaux de la carte \u00bb des blocs sont g\u00e9r\u00e9es sur une page d\u00e9di\u00e9e : modifiez une couche pour ajouter votre cl\u00e9 API, supprimez celles dont vous n'avez pas besoin ou ajoutez des couches de n'importe quel fournisseur."
 			],
-			"Manage map layers": ["G\u00e9rer les couches de carte"]
+			"If the map does not display correctly, consider the following:": [
+				"Si la carte ne s'affiche pas correctement, les points suivants peuvent peut-\u00eatre poser probl\u00e8me :"
+			],
+			"Check Custom Fields:": ["V\u00e9rifiez les champs personnalis\u00e9s :"],
+			"Ensure that the latitude and longitude fields are correctly added to your posts.": [
+				"Assurez-vous que les champs de latitude et de longitude sont correctement ajout\u00e9s \u00e0 vos publications."
+			],
+			"Block:": ["V\u00e9rifiez le bloc :"],
+			"Verify that the block is correctly added to your page or post.": ["Assurez vous que le bloc est bien ajout\u00e9 correctement sur la publication souhait\u00e9e."],
+			"Multiple blocks:": ["Blocs multiples :"],
+			"\"Mappps\" and \"Mappps (blocks)\" cannot coexist on the same page. Consider choosing one or the other.": [
+				"\"Mappps\" et \"Mappps (version blocs)\" ne peuvent coexister sur la m\u00eame page. Veuillez choisir l'un ou l'autre."
+			],
+			"Advanced Custom Field (ACF\/SCF) compatibility": ["Compatibilit\u00e9 avec Advanced Custom Field (ACF\/SCF)"],
+			"In order to make the plugin work with ACF (or SCF), you'll need to create new fields for your desired post types.": [
+				"Afin de faire fonctionner le plugin avec ACF (ou SCF), vous devrez cr\u00e9er un nouveau champ pour les types de publications souhait\u00e9es."
+			],
+			"Go to \"Field groups\" and add a new one:": ["Allez dans \"Groupe de champs\" et cr\u00e9ez-en un nouveau :"],
+			"Then add a new \"Field\" with the type \"Text\" and use \"mappps_lat\" as field name.": [
+				"Puis ajoutez un nouveau \"Champ\" avec le type \"Texte\" et donnez lui le nom de champs \"mappps_lat\"."
+			],
+			"Add another one and name it \"mappps_lng\".": ["Ajoutez en un autre et nommez le \"mappps_lng\"."],
+			"It is also possible to add a new field for the marker picture, name it \"mappps_marker\".": [
+				"Il est \u00e9galement possible d'ajouter un nouveau champ pour l'image du marqueur, nomm\u00e9 \u00ab mappps_marker \u00bb."
+			],
+			"For shapes and paths, add a \"Textarea\" field named \"mappps_geojson\" and set its \"New Lines\" setting to \"No Formatting\".": [
+				"Pour les formes et les trac\u00e9s, ajoutez un champ \"Zone de texte\" nomm\u00e9 \"mappps_geojson\" et r\u00e9glez son option \"Nouvelles lignes\" sur \"Pas de formatage\"."
+			],
+			"In the \"Settings\" below, go to the \"Group Settings\" tab and check \"Show in REST API\".": [
+				"Dans les \"R\u00e9glages\" ci-dessous, allez dans l'onglet \"R\u00e9glages du groupe\" et cochez \"Afficher dans l'API REST\"."
+			],
+			"Can I display polygons, circles, paths or multiple markers for a post?": [
+				"Puis-je afficher des polygones, des cercles, des trac\u00e9s ou plusieurs marqueurs pour une publication ?"
+			],
+			"Yes, with the \"mappps_geojson\" custom field.": ["Oui, avec le champ personnalis\u00e9 \"mappps_geojson\"."],
+			"See \"Shapes, paths and multiple markers (GeoJSON)\".": ["Voir \"Formes, trac\u00e9s et marqueurs multiples (GeoJSON)\"."],
+			"Can I customize the markers on the map?": ["Est-ce que je peux personnaliser les marqueurs sur la carte ?"],
+			"Yes, you can customize the marker color and size inside the \"Block settings\" > \"Render settings\".": [
+				"Oui, vous pouvez personnaliser la couleur et la taille du marqueur dans \"R\u00e9glages du bloc\" > \"R\u00e9glages d'affichage\"."
+			],
+			"What if I have multiple posts with the same location?": ["Que faire si j'ai plusieurs publications avec la m\u00eame localisation ?"],
+			"The plugin support the clustering for the markers, you can disable it but then the map will display overlapping markers.": [
+				"L'extension permet l'agr\u00e9gation des marqueurs. Cette option est d\u00e9sactivable cependant les marqueurs se superposeront."
+			],
+			"Can I put multiple \"Mappps\" blocks in the same page?": ["Est-ce que je peux utiliser plusieurs blocs \"Mappps\" dans la m\u00eame page ?"],
+			"Yes.": ["Oui."],
+			"Can I put \"Mappps\" and \"Mappps (blocks)\" blocks in the same page?": [
+				"Est-ce que je peux utiliser un bloc de carte \"Mappps\" et un bloc de carte \"Mappps (version blocs)\" dans la m\u00eame page ?"
+			],
+			"Known bug": ["Bug connu"],
+			"Leaflet is not compatible with Gridjs somehow Gridjs and Leaflet both uses the property \"window.L\".": [
+				"Leaflet n'est pas compatible avec Gridjs \u00e9tonnamment car Gridjs et Leaflet utilisent tous deux la propri\u00e9t\u00e9 \u00ab window.L \u00bb."
+			],
+			"Depending on which library is called first, the other takes priority and the first one don't work.": [
+				"Selon quelle biblioth\u00e8que est appel\u00e9e en premier, l'autre sera prioritaire et la premi\u00e8re ne fonctionnera pas."
+			],
+			"We hope this guide helps you get started with the Mappps Plugin. Should you have any questions or need further assistance, please use the issue section in the Github.": [
+				"Nous esp\u00e9rons que ce guide a pu vous aider \u00e0 comprendre le fonctionnement de l'extension Mappps. Si vous avez des questions ou besoin d'aide avec cette extension, merci d'utiliser la section Issue sur GitHub."
+			],
+			"Submit an issue": ["Envoyer un bug"]
 		}
 	}
 }

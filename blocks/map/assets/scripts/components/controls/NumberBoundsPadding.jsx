@@ -3,7 +3,11 @@ import { __ } from '@wordpress/i18n'
 
 export default function InputBoundsPadding({ defaultValue, setAttributes }) {
 	const handleChange = (value) => {
-		setAttributes({ selectedBoundsPadding: value })
+		// NumberControl returns a string: store a number (attribute type), ignore an empty field
+		const number = parseInt(value, 10)
+		if (Number.isNaN(number)) return
+
+		setAttributes({ selectedBoundsPadding: number })
 	}
 
 	return (

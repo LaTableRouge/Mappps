@@ -17,7 +17,8 @@ export default function AlterBlockProps(blockProps = {}, attributes) {
 			'--marker-size': selectedMarkerSize,
 			'--cluster-size': selectedMarkerClusterSize,
 			'--color-marker': selectedMarkerColor,
-			'--color-marker-active': selectedActiveMarkerColor,
+			// Empty selected color = no color change on select (the selected marker is still enlarged)
+			'--color-marker-active': selectedActiveMarkerColor || selectedMarkerColor,
 			'--color-cluster': selectedClusterColor,
 			'--color-cluster-text': selectedClusterTextColor,
 			'--color-marker-search': selectedSearchColor,

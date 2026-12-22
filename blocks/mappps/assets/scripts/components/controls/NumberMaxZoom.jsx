@@ -12,10 +12,11 @@ export default function InputMaxZoom({ defaultValue, max, setAttributes }) {
 			step={1}
 			value={defaultValue > max ? max : defaultValue}
 			onChange={(value) => {
-				if (value > max) {
-					value = max
-				}
-				setAttributes({ selectedMaxZoom: value })
+				// NumberControl returns a string: store a number (attribute type), ignore an empty field
+				const number = parseInt(value, 10)
+				if (Number.isNaN(number)) return
+
+				setAttributes({ selectedMaxZoom: Math.min(number, max) })
 			}}
 		/>
 	)

@@ -127,6 +127,7 @@ export default function Map({
 
 			<MapControls
 				geolocationCoordinates={geolocationCoordinates}
+				inEditor={inEditor}
 				isGeolocated={isGeolocated}
 				setGeolocationCoordinates={setGeolocationCoordinates}
 				setSelectedPost={setSelectedPost}

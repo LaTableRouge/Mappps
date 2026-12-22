@@ -129,6 +129,8 @@ Depending on which library is called first, the other takes priority and the fir
 * New "mappps_geojson" custom field (native or ACF/SCF): display polygons, circles, paths and multiple markers per post from GeoJSON data. Invalid data is rejected on save. The "lat"/"lng" fields keep working and can be combined with it.
 * Automatic markers at the start and end of each path (a single one when both are at the same position).
 * New "Elevation Profile" block (inside "Post Details" or "Post Template"): distance, elevation gain/loss, min/max altitude and an elevation chart; hovering the chart shows the position on the map.
+* New fullscreen button to see the block in the full page
+* New marker color selector for when the marker is clicked/selected
 * Fix: the marker picture field was lost in the editor when ACF/SCF coordinates were used.
 * Security: marker picture URL and alternative text are now escaped.
 

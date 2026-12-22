@@ -1,5 +1,5 @@
 {
-	"translation-revision-date": "2026-12-19 09:38+0000",
+	"translation-revision-date": "2026-12-22T09:23:58+00:00",
 	"generator": "WP-CLI\/3.0.1",
 	"source": "build\/blocks\/mappps-blocks\/assets\/view.js",
 	"domain": "messages",
@@ -11,6 +11,8 @@
 			"Filters": ["Filtres"],
 			"Reset": ["R\u00e9initialiser"],
 			"Filter": ["Filtrer"],
+			"Exit fullscreen": ["Quitter le plein \u00e9cran"],
+			"Fullscreen": ["Plein \u00e9cran"],
 			"Zoom in": ["Zoomer"],
 			"Zoom out": ["D\u00e9zoomer"],
 			"Reset view": ["R\u00e9initialiser l'affichage"],
